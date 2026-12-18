@@ -26,7 +26,6 @@ public class MinigameApplication extends Application {
 
         // PANTALLA MENÚ DE MINIJUEGOS (StackPane + VBox + HBox)
         StackPane fondoMenu = new StackPane();
-        fondoMenu.setStyle("-fx-background-color: black;");
 
         VBox rootMenu = new VBox();
         rootMenu.setSpacing(20);
@@ -34,7 +33,6 @@ public class MinigameApplication extends Application {
 
         Label lblTitulo = new Label("MINIJUEGOS");
         lblTitulo.setFont(new Font(70));
-        lblTitulo.setStyle("-fx-text-fill: white;");
         VBox.setMargin(lblTitulo, new Insets(10, 0, 20, 0));
 
         Button btnJ1 = new Button("1. Contador de Clics");
@@ -51,11 +49,6 @@ public class MinigameApplication extends Application {
         btnJ2.setFont(new Font(18));
         btnJ3.setFont(new Font(18));
         btnJ4.setFont(new Font(18));
-
-        btnJ1.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: #1B5E20;");
-        btnJ2.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnJ3.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;");
-        btnJ4.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;");
 
         HBox fila1 = new HBox();
         fila1.setSpacing(20);
@@ -82,15 +75,12 @@ public class MinigameApplication extends Application {
 
         Label lblPuntos = new Label("Clics: 0");
         lblPuntos.setFont(new Font(20));
-        lblPuntos.setStyle("-fx-text-fill: white;");
 
         Button btnReiniciarClics = new Button("Reiniciar");
         btnReiniciarClics.setPrefSize(110, 35);
-        btnReiniciarClics.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white;");
 
         Button btnVol1 = new Button("Volver al menú");
         btnVol1.setPrefSize(140, 35);
-        btnVol1.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
 
         topClics.getChildren().addAll(lblPuntos, btnReiniciarClics, btnVol1);
         rootClics.setTop(topClics);
@@ -99,7 +89,6 @@ public class MinigameApplication extends Application {
         Button btnObj = new Button("¡Púlsame!");
         btnObj.setPrefSize(120, 45);
         btnObj.setFont(new Font(16));
-        btnObj.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: #1B5E20;");
         AnchorPane.setLeftAnchor(btnObj, 400.0);
         AnchorPane.setTopAnchor(btnObj, 200.0);
 
@@ -136,7 +125,6 @@ public class MinigameApplication extends Application {
 
         // 2. CALCULADORA DE DOS NÚMEROS (StackPane + GridPane + HBox)
         StackPane fondoCalc = new StackPane();
-        fondoCalc.setStyle("-fx-background-color: black;");
 
         GridPane rootCalc = new GridPane();
         rootCalc.setHgap(15);
@@ -145,16 +133,13 @@ public class MinigameApplication extends Application {
 
         Label lblTituloCalc = new Label("CALCULADORA");
         lblTituloCalc.setFont(new Font(24));
-        lblTituloCalc.setStyle("-fx-text-fill: white;");
 
         Label lblN1 = new Label("Número 1:");
         lblN1.setFont(new Font(16));
-        lblN1.setStyle("-fx-text-fill: white;");
         TextField txtN1 = new TextField();
 
         Label lblN2 = new Label("Número 2:");
         lblN2.setFont(new Font(16));
-        lblN2.setStyle("-fx-text-fill: white;");
         TextField txtN2 = new TextField();
 
         HBox boxCalc = new HBox();
@@ -179,21 +164,13 @@ public class MinigameApplication extends Application {
         btnDiv.setFont(new Font(16));
         btnLimpiarCalc.setFont(new Font(16));
 
-        btnSum.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnRes.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnMul.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnDiv.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnLimpiarCalc.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white;");
-
         boxCalc.getChildren().addAll(btnSum, btnRes, btnMul, btnDiv, btnLimpiarCalc);
 
         Label lblResCalc = new Label("Resultado: ");
         lblResCalc.setFont(new Font(18));
-        lblResCalc.setStyle("-fx-text-fill: white;");
 
         Button btnVol2 = new Button("Volver al menú");
         btnVol2.setPrefSize(140, 35);
-        btnVol2.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
 
         btnSum.setOnAction(e -> {
             try {
@@ -261,7 +238,6 @@ public class MinigameApplication extends Application {
 
         // 3. PIEDRA, PAPEL O TIJERA (StackPane + VBox + HBox)
         StackPane fondoPPT = new StackPane();
-        fondoPPT.setStyle("-fx-background-color: black;");
 
         VBox rootPPT = new VBox();
         rootPPT.setSpacing(20);
@@ -269,11 +245,9 @@ public class MinigameApplication extends Application {
 
         Label lblTituloPPT = new Label("PIEDRA, PAPEL O TIJERA");
         lblTituloPPT.setFont(new Font(24));
-        lblTituloPPT.setStyle("-fx-text-fill: white;");
 
         Label lblResPPT = new Label("Elige una opción:");
         lblResPPT.setFont(new Font(18));
-        lblResPPT.setStyle("-fx-text-fill: white;");
 
         HBox boxPPT = new HBox();
         boxPPT.setSpacing(15);
@@ -292,11 +266,6 @@ public class MinigameApplication extends Application {
         btnPie.setFont(new Font(16));
         btnPap.setFont(new Font(16));
         btnTij.setFont(new Font(16));
-
-        btnPie.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;");
-        btnPap.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;");
-        btnTij.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;");
-        btnVol3.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
 
         // 0 = Piedra, 1 = Papel, 2 = Tijera
         btnPie.setOnAction(e -> {
@@ -340,7 +309,6 @@ public class MinigameApplication extends Application {
 
         // 4. QUIZ DE 5 PREGUNTAS (StackPane + VBox + HBox)
         StackPane fondoQuiz = new StackPane();
-        fondoQuiz.setStyle("-fx-background-color: black;");
 
         VBox rootQuiz = new VBox();
         rootQuiz.setSpacing(15);
@@ -349,11 +317,9 @@ public class MinigameApplication extends Application {
 
         Label lblPreg = new Label("1. ¿Qué método inicia la aplicación JavaFX?");
         lblPreg.setFont(new Font(18));
-        lblPreg.setStyle("-fx-text-fill: white;");
 
         Label lblEstQuiz = new Label("Elige una respuesta");
         lblEstQuiz.setFont(new Font(15));
-        lblEstQuiz.setStyle("-fx-text-fill: white;");
 
         Button btnA = new Button("A) start()");
         Button btnB = new Button("B) launch()");
@@ -379,13 +345,6 @@ public class MinigameApplication extends Application {
         btnA.setFont(new Font(14));
         btnB.setFont(new Font(14));
         btnC.setFont(new Font(14));
-
-        btnA.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;");
-        btnB.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;");
-        btnC.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;");
-        btnSig.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
-        btnRei.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white;");
-        btnVol4.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
 
         btnA.setOnAction(e -> {
             if (correcta == 1) {
