@@ -189,7 +189,6 @@ public class MinigameApplication extends Application {
 
 
         // PÁGINA 4 (scene4): PIEDRA, PAPEL, TIJERA, LAGARTO O SPOCK
-
         VBox rpsRoot = new VBox(); // Layout principal: una cosa debajo de otra
         HBox options = new HBox(); // Fila con los 5 botones para elegir
 
@@ -307,7 +306,6 @@ public class MinigameApplication extends Application {
 
 
         // PÁGINA 5 (scene5): QUIZ
-
         VBox quizRoot = new VBox();     // Layout principal: una cosa debajo de otra
         HBox quizButtons = new HBox();  // Fila de abajo con Siguiente, Reiniciar y Volver
 
