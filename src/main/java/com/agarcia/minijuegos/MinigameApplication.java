@@ -21,27 +21,25 @@ import java.util.Random; // Para sacar números al azar
 public class MinigameApplication extends Application {
     Random random = new Random(); // Generador de números al azar (lo usan el topo y Antonio)
 
-    int clicks = 0; // Cuántos topos llevas pillados
-
-    int question = 1;      // En qué pregunta del quiz estamos
-    int score = 0;         // Cuántas preguntas has acertado
-    int correctOption = 2; // Cuál es la respuesta buena (1 = A, 2 = B, 3 = C). En la 1 es la B
+    int clicks = 0;
+    int question = 1; // Pregunta del quiz en la que estamos
+    int score = 0; // Preguntas que has acertado
+    int correctOption = 2; // Cuál es la respuesta correcta
 
     @Override
-    public void start(Stage stage) { // Aquí empieza la aplicación. stage es la ventana
+    public void start(Stage stage) { // Stage
 
         // PÁGINA 1 (scene1): MENÚ
-        VBox menuRoot = new VBox();             // Layout principal: pone las cosas una debajo de otra
-        TilePane menuButtons = new TilePane();  // Layout de los botones: todas las celdas miden lo mismo
+        VBox menuRoot = new VBox();
+        TilePane menuButtons = new TilePane();
 
-        Label lblTitle = new Label("MINIJUEGOS"); // Texto de arriba del menú
+        Label lblTitle = new Label("MINIJUEGOS");
 
-        Button btnGame1 = new Button("Pilla al topo"); // Botón que lleva al juego 1
+        Button btnGame1 = new Button("Pilla al topo");
         Button btnGame2 = new Button("Calculadora");
         Button btnGame3 = new Button("Piedra, papel o Spock");
         Button btnGame4 = new Button("Quiz");
 
-        // Metemos los 4 botones en el TilePane
         menuButtons.getChildren().addAll(
                 btnGame1,
                 btnGame2,
@@ -49,95 +47,88 @@ public class MinigameApplication extends Application {
                 btnGame4
         );
 
-        // Metemos el título y el TilePane en el VBox (el título arriba, los botones debajo)
         menuRoot.getChildren().addAll(
                 lblTitle,
                 menuButtons
         );
 
-        btnGame1.setMaxWidth(Double.MAX_VALUE); // El botón se estira hasta llenar su celda (así todos iguales)
+        btnGame1.setMaxWidth(Double.MAX_VALUE); // El botón se estira para llenar su celda
         btnGame2.setMaxWidth(Double.MAX_VALUE);
         btnGame3.setMaxWidth(Double.MAX_VALUE);
         btnGame4.setMaxWidth(Double.MAX_VALUE);
 
-        menuButtons.setMaxWidth(340);           // Como mucho 340 de ancho, así solo caben 2 botones por fila
-        menuButtons.setAlignment(Pos.CENTER);   // Los botones van en el centro
-        menuButtons.setHgap(10);                // 10 de separación entre columnas
-        menuButtons.setVgap(10);                // 10 de separación entre filas
+        menuButtons.setMaxWidth(340); // Como mucho 340 de ancho, así solo caben 2 botones por fila
+        menuButtons.setAlignment(Pos.CENTER); // Los botones van en el centro
+        menuButtons.setHgap(10); // Separación columnas
+        menuButtons.setVgap(10); // Separación filas
 
-        menuRoot.setAlignment(Pos.CENTER);      // Todo el menú va en el centro de la ventana
-        menuRoot.setSpacing(10);                // 10 de separación entre el título y los botones
+        menuRoot.setAlignment(Pos.CENTER); // El menú va en el centro de la ventana
+        menuRoot.setSpacing(10); // 10 de separación entre el título y los botones
 
-        Scene scene1 = new Scene(menuRoot, 600, 400); // Creamos la escena del menú de 600 x 400
-
+        Scene scene1 = new Scene(menuRoot, 600, 400); // Scene
 
         // PÁGINA 2 (scene2): PILLA AL TOPO (contador de clics)
+        BorderPane clicksRoot = new BorderPane();
 
-        BorderPane clicksRoot = new BorderPane(); // Layout principal: arriba la barra, en el centro el juego
-
-        HBox topBar = new HBox();                 // Barra de arriba: pone las cosas una al lado de otra
-        AnchorPane field = new AnchorPane();      // Zona del campo: aquí colocamos el topo con anclas
+        HBox topBar = new HBox();
+        AnchorPane field = new AnchorPane();
 
         Label lblClicks = new Label("Has pillado 0 topos"); // Marcador
 
         Button btnReset1 = new Button("Reiniciar");
         Button btnBack1 = new Button("Volver");
-        Button btnClick = new Button("Topo");      // El topo es un botón
+        Button btnClick = new Button("Topo");
 
-        // Metemos el marcador y los botones en la barra de arriba
         topBar.getChildren().addAll(
                 lblClicks,
                 btnReset1,
                 btnBack1
         );
 
-        topBar.setAlignment(Pos.CENTER); // La barra va centrada
-        topBar.setSpacing(10);           // 10 de separación entre sus cosas
+        topBar.setAlignment(Pos.CENTER);
+        topBar.setSpacing(10); // Separación entre las cosas
 
         field.getChildren().add(btnClick); // Metemos el topo en el campo
 
-        // Hay 9 agujeros (3 columnas x 3 filas). El topo empieza en el del medio
+        // Hay 9 agujeros (3 columnas x 3 filas).
         AnchorPane.setLeftAnchor(btnClick, 270.0); // A 270 del borde izquierdo
         AnchorPane.setTopAnchor(btnClick, 140.0);  // A 140 del borde de arriba
 
-        clicksRoot.setTop(topBar);      // La barra va arriba del BorderPane
-        clicksRoot.setCenter(field);    // El campo va en el centro
+        clicksRoot.setTop(topBar);
+        clicksRoot.setCenter(field);
 
-        BorderPane.setMargin(topBar, new Insets(10)); // 10 de margen alrededor de la barra
+        BorderPane.setMargin(topBar, new Insets(10)); // Margen alrededor
 
-        btnClick.setOnAction(e -> {      // Cuando pillas al topo...
-            clicks++;                   // Suma 1 topo pillado
+        btnClick.setOnAction(e -> {
+            clicks++;
             lblClicks.setText("Has pillado " + clicks + " topos"); // Actualiza el marcador
 
-            // El topo sale por otro agujero: random.nextInt(3) da 0, 1 o 2
-            AnchorPane.setLeftAnchor(btnClick, 100.0 + random.nextInt(3) * 170); // 100, 270 o 440 desde la izquierda
-            AnchorPane.setTopAnchor(btnClick, 40.0 + random.nextInt(3) * 100);   // 40, 140 o 240 desde arriba
+            AnchorPane.setLeftAnchor(btnClick, 100.0 + random.nextInt(3) * 170);
+            AnchorPane.setTopAnchor(btnClick, 40.0 + random.nextInt(3) * 100);
         });
 
-        btnReset1.setOnAction(e -> {    // Cuando pulsas Reiniciar...
-            clicks = 0;                 // El contador vuelve a 0
-            lblClicks.setText("Has pillado 0 topos"); // Y el marcador también
+        btnReset1.setOnAction(e -> { // Pulso Reiniciar
+            clicks = 0; // Contador en 0
+            lblClicks.setText("Has pillado 0 topos");
         });
 
-        // Listener: cada vez que cambias el ancho de la ventana, lo escribe en la consola
+        // Listener para el cambio del ancho en la ventana
         stage.widthProperty().addListener((obs, oldW, newW) -> {
             System.out.println("Nueva anchura: " + newW);
         });
 
-        Scene scene2 = new Scene(clicksRoot, 600, 400); // Creamos la escena del topo
-
+        Scene scene2 = new Scene(clicksRoot, 600, 400);
 
         // PÁGINA 3 (scene3): CALCULADORA
-
-        GridPane calcRoot = new GridPane(); // Layout en forma de tabla: columnas y filas
+        GridPane calcRoot = new GridPane();
 
         Label lblNumber1 = new Label("Número 1:");
         Label lblNumber2 = new Label("Número 2:");
-        Label lblResult = new Label("Resultado:"); // Texto fijo, no cambia nunca
-        Label lblTotal = new Label("");            // Al lado sale el número. Empieza vacío
+        Label lblResult = new Label("Resultado:");
+        Label lblTotal = new Label(""); // Al lado sale el número. Empieza vacío
 
-        TextField txtNumber1 = new TextField(); // Caja donde escribes el primer número
-        TextField txtNumber2 = new TextField(); // Caja donde escribes el segundo número
+        TextField txtNumber1 = new TextField();
+        TextField txtNumber2 = new TextField();
 
         Button btnAdd = new Button("+");
         Button btnSubtract = new Button("-");
@@ -145,9 +136,9 @@ public class MinigameApplication extends Application {
         Button btnDivide = new Button("/");
         Button btnBack2 = new Button("Volver");
 
-        // add(cosa, columna, fila). Las columnas y filas empiezan en 0
+        // Las columnas y filas empiezan en 0
         calcRoot.add(lblNumber1, 0, 0); // Columna 0, fila 0
-        calcRoot.add(txtNumber1, 1, 0); // Columna 1, fila 0 (al lado de su texto)
+        calcRoot.add(txtNumber1, 1, 0); // Columna 1, fila 0 (al lado del texto)
 
         calcRoot.add(lblNumber2, 0, 1);
         calcRoot.add(txtNumber2, 1, 1);
@@ -158,18 +149,18 @@ public class MinigameApplication extends Application {
         calcRoot.add(btnDivide, 1, 3);
 
         calcRoot.add(lblResult, 0, 4);
-        calcRoot.add(lblTotal, 1, 4);       // Al lado de "Resultado:", igual que las cajas al lado de "Número 1:"
+        calcRoot.add(lblTotal, 1, 4); // Al lado de "Resultado:", igual que las cajas al lado de "Número 1:"
 
-        calcRoot.add(btnBack2, 0, 5, 2, 1); // Columna 0, fila 5, ocupa 2 columnas y 1 fila
+        calcRoot.add(btnBack2, 0, 5, 2, 1);
 
-        calcRoot.setAlignment(Pos.CENTER); // La tabla va en el centro
-        calcRoot.setHgap(10);              // 10 de separación entre columnas
-        calcRoot.setVgap(10);              // 10 de separación entre filas
+        calcRoot.setAlignment(Pos.CENTER);
+        calcRoot.setHgap(10);
+        calcRoot.setVgap(10);
 
-        btnAdd.setOnAction(e -> {          // Cuando pulsas +...
+        btnAdd.setOnAction(e -> { // Cuando pulsas +
             int number1 = Integer.parseInt(txtNumber1.getText()); // Coge el texto de la caja y lo pasa a número
             int number2 = Integer.parseInt(txtNumber2.getText());
-            lblTotal.setText("" + (number1 + number2)); // Suma y enseña el número. El "" + lo convierte en texto
+            lblTotal.setText("" + (number1 + number2));
         });
 
         btnSubtract.setOnAction(e -> {
@@ -187,9 +178,9 @@ public class MinigameApplication extends Application {
         btnDivide.setOnAction(e -> {
             int number1 = Integer.parseInt(txtNumber1.getText());
             int number2 = Integer.parseInt(txtNumber2.getText());
-            if (number2 == 0) {            // Si el segundo número es 0...
+            if (number2 == 0) { // Si el segundo número es 0...
                 lblTotal.setText("¿Entre 0? Eso no se puede, listillo"); // No dividimos, que da error
-            } else {                       // Si no es 0...
+            } else { // Si no es 0...
                 lblTotal.setText("" + (number1 / number2));   // Dividimos normal
             }
         });
