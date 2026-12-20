@@ -448,7 +448,7 @@ public class MinigameApplication extends Application {
             score = 0;
             correctOption = 2; // En la 1 la buena es la B
             lblQuestion.setText("1. ¿Qué método inicia la aplicación JavaFX?"); // Vuelvo a poner la pregunta 1
-            btnA.setText("A) start()"); // y sus respuestas
+            btnA.setText("A) start()");
             btnB.setText("B) launch()");
             btnC.setText("C) init()");
             lblAnswer.setText(""); // Borrar mensaje
