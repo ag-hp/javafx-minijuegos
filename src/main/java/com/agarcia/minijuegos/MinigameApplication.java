@@ -70,7 +70,7 @@ public class MinigameApplication extends Application {
         root.setAlignment(Pos.CENTER); // Todo al centro
         root.setSpacing(10);           // Espacio entre bloques
 
-        Scene scene1 = new Scene(root, 600, 400); // Escena del menú
+        Scene scene1 = new Scene(root, 600, 400); // Scene menú
 
         // SCENE 2: PILLA AL TOPO
         BorderPane root2 = new BorderPane();
@@ -190,7 +190,7 @@ public class MinigameApplication extends Application {
             }
         });
 
-        Scene scene3 = new Scene(root3, 600, 400); // Escena de la calculadora
+        Scene scene3 = new Scene(root3, 600, 400); // Scene calculadora
 
 
         // SCENE 4: PIEDRA, PAPEL O TIJERA
@@ -259,7 +259,7 @@ public class MinigameApplication extends Application {
             }
         });
 
-        Scene scene4 = new Scene(root4, 600, 400); // Escena de piedra, papel o tijera
+        Scene scene4 = new Scene(root4, 600, 400); // Scene piedra, papel o tijera
 
 
         // SCENE 5: QUIZ
@@ -367,8 +367,8 @@ public class MinigameApplication extends Application {
 
         // Reiniciar deja todo como al principio
         btnReset4.setOnAction(e -> {
-            question = 1;      // Primera pregunta
-            score = 0;         // Aciertos a 0
+            question = 1;
+            score = 0;
             correctOption = 2; // En la 1 la buena es la B
             lblQuestion.setText("1. ¿Qué método inicia la aplicación JavaFX?"); // Vuelvo a poner la pregunta 1
             btnA.setText("A) start()"); // y sus respuestas
@@ -377,7 +377,7 @@ public class MinigameApplication extends Application {
             lblAnswer.setText(""); // Borro el mensaje
         });
 
-        Scene scene5 = new Scene(root5, 600, 400); // Escena del quiz
+        Scene scene5 = new Scene(root5, 600, 400); // Scene quiz
 
 
         // Cambiar de escena
