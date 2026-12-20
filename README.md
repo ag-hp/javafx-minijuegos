@@ -1,674 +1,527 @@
-# Minijuegos DAM (JavaFX)
+<h1 align="center">UT1 JAVAFX - MINIJUEGOS</h1>
 
-Aplicación JavaFX con un menú principal y cuatro minijuegos, cada uno en su propia `Scene`. Se navega entre ellos con `stage.setScene(...)`.
-
-| Pantalla | Layouts usados |
-|---|---|
-| Menú principal | `StackPane` + `VBox` + `HBox` |
-| 1. Contador de Clics | `BorderPane` + `HBox` + `AnchorPane` |
-| 2. Calculadora | `StackPane` + `GridPane` + `HBox` |
-| 3. Piedra, Papel o Tijera | `StackPane` + `VBox` + `HBox` |
-| 4. Quiz de 5 preguntas | `StackPane` + `VBox` + `HBox` |
-
-Todas las ventanas miden **950 × 600** px.
+<div align="center">
+  <a href="https://www.java.com/"><img src="https://img.shields.io/badge/Java_21-ED8B00?style=flat&logo=openjdk&logoColor=white" alt="Java 21"></a>
+  &nbsp;
+  <a href="https://openjfx.io/"><img src="https://img.shields.io/badge/JavaFX_21.0.6-007396?style=flat&logo=openjdk&logoColor=white" alt="JavaFX 21.0.6"></a>
+  &nbsp;
+  <a href="https://maven.apache.org/"><img src="https://img.shields.io/badge/Maven-C71A36?style=flat&logo=apachemaven&logoColor=white" alt="Maven"></a>
+  &nbsp;
+  <a href="https://www.jetbrains.com/idea/"><img src="https://img.shields.io/badge/IntelliJ_IDEA_2026.3.2-000000?style=flat&logo=intellijidea&logoColor=white" alt="IntelliJ IDEA 2026.3.2"></a>
+  &nbsp;
+  <a href="https://linuxmint.com/"><img src="https://img.shields.io/badge/Linux_Mint_22.3-87CF3E?style=flat&logo=linuxmint&logoColor=white" alt="Linux Mint 22.3"></a>
+  &nbsp;
+  <img src="https://img.shields.io/badge/Estado-Terminado-2EA043?style=flat&labelColor=1B5E20" alt="Estado: Terminado">
+</div>
 
 ---
 
-## Paleta de colores
+Aplicación JavaFX con un menú principal y cuatro minijuegos, cada uno en su propia `Scene`. Se cambia de pantalla con `stage.setScene(...)`.
+
+| Escena | Pantalla | Layouts usados |
+|---|---|---|
+| `scene1` | Menú principal | `VBox` + `TilePane` |
+| `scene2` | 1. Pilla al topo | `BorderPane` + `HBox` + `AnchorPane` |
+| `scene3` | 2. Calculadora | `GridPane` |
+| `scene4` | 3. Piedra, papel o Spock | `VBox` + `HBox` |
+| `scene5` | 4. Quiz | `VBox` + `HBox` |
+
+Todas las ventanas miden **600 × 400** px.
+
+Para ejecutarla hay que lanzar `Launcher.java`.
+
+---
+
+## Cómo funciona cada pantalla
+
+### Menú principal
+- Título **"MINIJUEGOS"** arriba.
+- Cuatro botones del mismo tamaño en un `TilePane` de 2 × 2: **Pilla al topo**, **Calculadora**, **Piedra, papel o Spock** y **Quiz**.
+
+### 1. Pilla al topo
+- Barra de arriba (`HBox`) con el marcador **"Has pillado X topos"**, el botón **Reiniciar** y el botón **Volver**.
+- En el centro, un `AnchorPane` con el botón **Topo**: cada vez que lo pulsas suma uno y salta a una posición al azar con las anclas (`setLeftAnchor` / `setTopAnchor`).
+
+### 2. Calculadora
+- `GridPane` con *Número 1* y *Número 2* (`TextField`), los botones `+ - * /` y la etiqueta **Resultado:** con el número al lado.
+- Botón **Volver**.
+
+### 3. Piedra, papel o Spock
+- Juegas contra **Antonio**, que elige al azar con `Random`.
+- Cinco botones: **Piedra**, **Papel**, **Tijera**, **Lagarto** y **Spock**.
+- Una etiqueta dice quién gana. Botón **Volver**.
+
+### 4. Quiz
+- 5 preguntas sobre JavaFX con tres respuestas (**A / B / C**).
+- Botones **Venga va a la siguiente**, **Reiniciar** y **Volver**.
+
+---
+
+## Paleta de colores (para más adelante)
+
+> De momento el código **no tiene colores**: todo se ve con el estilo por defecto de JavaFX. Esta paleta queda apuntada para ponerla cuando lo demos en clase.
 
 En cada muestra, el cuadrado de la **izquierda es el fondo** y el de la **derecha es el color del texto**.
 
-| Muestra | Fondo | Texto | Dónde se usa |
+| Muestra | Fondo | Texto | Dónde iría |
 |---|---|---|---|
 | <img src="colores/negro-blanco.svg" alt="negro y blanco" height="18"> | `black` Negro | `white` Blanco | Fondo de **todas** las pantallas, con títulos y etiquetas en blanco |
-| <img src="colores/verde.svg" alt="verde" height="18"> | `#4CAF50` Verde | `#1B5E20` Verde oscuro | Botón *Contador de Clics* y botón *¡Púlsame!* |
+| <img src="colores/verde.svg" alt="verde" height="18"> | `#4CAF50` Verde | `#1B5E20` Verde oscuro | Botón *Pilla al topo* y botón *Topo* |
 | <img src="colores/azul.svg" alt="azul" height="18"> | `#2196F3` Azul | `#0D47A1` Azul marino | Botón *Calculadora* y botones `+ - * /` |
-| <img src="colores/amarillo.svg" alt="amarillo" height="18"> | `#FFCA28` Amarillo ámbar | `#8D6E00` Mostaza oscuro | Botón *Piedra, Papel o Tijera* y botones Piedra / Papel / Tijera |
+| <img src="colores/amarillo.svg" alt="amarillo" height="18"> | `#FFCA28` Amarillo ámbar | `#8D6E00` Mostaza oscuro | Botón *Piedra, papel o Spock* y los 5 botones para elegir |
 | <img src="colores/rosa.svg" alt="rosa" height="18"> | `#F06292` Rosa | `#880E4F` Granate | Botón *Quiz* y respuestas A / B / C |
-| <img src="colores/verde-blanco.svg" alt="verde y blanco" height="18"> | `#4CAF50` Verde | `white` Blanco | Botón *Siguiente pregunta* |
-| <img src="colores/gris-blanco.svg" alt="gris azulado y blanco" height="18"> | `#607D8B` Gris azulado | `white` Blanco | Botones *Reiniciar*, *C* (limpiar calculadora) y *Reiniciar Quiz* |
-| <img src="colores/rojo-blanco.svg" alt="rojo y blanco" height="18"> | `#f44336` Rojo | `white` Blanco | Todos los botones *Volver al menú* |
-
-> Los `TextField` de la calculadora no tienen estilo: se ven con el aspecto por defecto de JavaFX (caja blanca con texto negro).
+| <img src="colores/verde-blanco.svg" alt="verde y blanco" height="18"> | `#4CAF50` Verde | `white` Blanco | Botón *Venga va a la siguiente* |
+| <img src="colores/gris-blanco.svg" alt="gris azulado y blanco" height="18"> | `#607D8B` Gris azulado | `white` Blanco | Botones *Reiniciar* |
+| <img src="colores/rojo-blanco.svg" alt="rojo y blanco" height="18"> | `#f44336` Rojo | `white` Blanco | Todos los botones *Volver* |
 
 ---
 
-## Cómo se ve cada pantalla
-
-### Menú principal
-- Fondo **negro**.
-- Título **"MINIJUEGOS"** en **blanco**, tamaño 70.
-- Cuatro botones grandes (350 × 90) en dos filas:
-  - **1. Contador de Clics** → fondo **verde** `#4CAF50`, texto **verde oscuro** `#1B5E20`
-  - **2. Calculadora** → fondo **azul** `#2196F3`, texto **azul marino** `#0D47A1`
-  - **3. Piedra, Papel o Tijera** → fondo **amarillo** `#FFCA28`, texto **mostaza oscuro** `#8D6E00`
-  - **4. Quiz de 5 preguntas** → fondo **rosa** `#F06292`, texto **granate** `#880E4F`
-
-### 1. Contador de Clics
-- Fondo **negro**.
-- Barra superior: etiqueta **"Clics: 0"** en **blanco**, botón **Reiniciar** **gris azulado** con texto blanco y botón **Volver al menú** **rojo** con texto blanco.
-- Botón **¡Púlsame!** **verde** con texto **verde oscuro**, que salta a una posición aleatoria en cada clic.
-
-### 2. Calculadora
-- Fondo **negro**.
-- Título **"CALCULADORA"** y etiquetas *Número 1* / *Número 2* en **blanco**.
-- Dos cajas de texto **blancas** (estilo por defecto).
-- Botones `+ - * /` **azules** con texto **azul marino**; botón **C** **gris azulado** con texto blanco.
-- Etiqueta **"Resultado:"** en **blanco**.
-- Botón **Volver al menú** **rojo**.
-
-### 3. Piedra, Papel o Tijera
-- Fondo **negro**.
-- Título y mensaje de resultado en **blanco**.
-- Botones **Piedra**, **Papel** y **Tijera** **amarillos** con texto **mostaza oscuro**.
-- Botón **Volver al menú** **rojo**.
-
-### 4. Quiz de 5 preguntas
-- Fondo **negro**.
-- Pregunta y mensaje de estado en **blanco**.
-- Respuestas **A / B / C** en **rosa** con texto **granate**.
-- Botones de control: **Siguiente pregunta** **verde** (texto blanco), **Reiniciar Quiz** **gris azulado** (texto blanco), **Volver al menú** **rojo** (texto blanco).
-- Cuando un botón se desactiva (`setDisable(true)`), JavaFX lo muestra **semitransparente / apagado**.
-
----
-
-## Código comentado
+## Código
 
 ```java
 package com.agarcia.minijuegos;
 
-// ---------- IMPORTS ----------
-import javafx.application.Application;   // Clase base de toda app JavaFX
-import javafx.geometry.Insets;           // Márgenes y rellenos (arriba, derecha, abajo, izquierda)
-import javafx.geometry.Pos;              // Alineaciones (CENTER, TOP_LEFT, ...)
-import javafx.scene.Scene;               // "Pantalla" que se muestra dentro de la ventana
-import javafx.scene.control.Button;      // Botones
-import javafx.scene.control.Label;       // Etiquetas de texto
-import javafx.scene.control.TextField;   // Cajas de texto editables
-import javafx.scene.layout.*;            // Layouts: VBox, HBox, GridPane, BorderPane, StackPane, AnchorPane
-import javafx.scene.text.Font;           // Tamaño de letra
-import javafx.stage.Stage;               // La ventana
+// Importamos las clases de JavaFX que vamos a usar
+import javafx.application.Application;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.TilePane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
-import java.io.IOException;
-import java.util.Random;                 // Números aleatorios (posición del botón y jugada de la CPU)
+import java.util.Random; // Para sacar números al azar
 
 public class MinigameApplication extends Application {
+    Random random = new Random(); // Generador de números al azar (lo usan el topo y Antonio)
 
-    // ---------- VARIABLES DE ESTADO ----------
-    // Son atributos de la clase (no locales) porque las lambdas
-    // de los eventos necesitan modificarlas.
-    private int clics = 0;     // Contador del juego 1
-    private int numPreg = 1;   // Número de la pregunta actual del quiz (1..5)
-    private int aciertos = 0;  // Respuestas correctas del quiz
-    private int correcta = 2;  // Respuesta correcta de la pregunta actual: 1 = A, 2 = B, 3 = C
+    int clicks = 0;
+    int question = 1; // Pregunta del quiz en la que estamos
+    int score = 0; // Preguntas que has acertado
+    int correctOption = 2; // Cuál es la respuesta correcta
 
-    // start() es el punto de entrada de la interfaz: JavaFX lo llama al arrancar
     @Override
-    public void start(Stage stage) throws IOException {
-        Random rnd = new Random(); // Un único generador aleatorio para toda la app
+    public void start(Stage stage) { // Stage
 
-        // =====================================================================
-        // PANTALLA MENÚ DE MINIJUEGOS (StackPane + VBox + HBox)
-        // =====================================================================
+        // PÁGINA 1 (scene1): MENÚ
+        VBox menuRoot = new VBox();
+        TilePane menuButtons = new TilePane();
 
-        // StackPane de fondo: solo sirve para pintar el fondo NEGRO y centrar el contenido
-        StackPane fondoMenu = new StackPane();
-        fondoMenu.setStyle("-fx-background-color: black;");
+        Label lblTitle = new Label("MINIJUEGOS");
 
-        // VBox: coloca título y filas de botones uno debajo de otro
-        VBox rootMenu = new VBox();
-        rootMenu.setSpacing(20);           // 20 px entre elementos
-        rootMenu.setAlignment(Pos.CENTER); // Todo centrado
+        Button btnGame1 = new Button("Pilla al topo");
+        Button btnGame2 = new Button("Calculadora");
+        Button btnGame3 = new Button("Piedra, papel o Spock");
+        Button btnGame4 = new Button("Quiz");
 
-        // Título grande en BLANCO
-        Label lblTitulo = new Label("MINIJUEGOS");
-        lblTitulo.setFont(new Font(70));
-        lblTitulo.setStyle("-fx-text-fill: white;");
-        VBox.setMargin(lblTitulo, new Insets(10, 0, 20, 0)); // Margen arriba 10 y abajo 20
+        menuButtons.getChildren().addAll(
+                btnGame1,
+                btnGame2,
+                btnGame3,
+                btnGame4
+        );
 
-        // Un botón por minijuego
-        Button btnJ1 = new Button("1. Contador de Clics");
-        Button btnJ2 = new Button("2. Calculadora");
-        Button btnJ3 = new Button("3. Piedra, Papel o Tijera");
-        Button btnJ4 = new Button("4. Quiz de 5 preguntas");
+        menuRoot.getChildren().addAll(
+                lblTitle,
+                menuButtons
+        );
 
-        // Todos del mismo tamaño (350 x 90)
-        btnJ1.setPrefSize(350, 90);
-        btnJ2.setPrefSize(350, 90);
-        btnJ3.setPrefSize(350, 90);
-        btnJ4.setPrefSize(350, 90);
+        btnGame1.setMaxWidth(Double.MAX_VALUE); // El botón se estira para llenar su celda
+        btnGame2.setMaxWidth(Double.MAX_VALUE);
+        btnGame3.setMaxWidth(Double.MAX_VALUE);
+        btnGame4.setMaxWidth(Double.MAX_VALUE);
 
-        // Letra de tamaño 18
-        btnJ1.setFont(new Font(18));
-        btnJ2.setFont(new Font(18));
-        btnJ3.setFont(new Font(18));
-        btnJ4.setFont(new Font(18));
+        menuButtons.setMaxWidth(340); // Como mucho 340 de ancho, así solo caben 2 botones por fila
+        menuButtons.setAlignment(Pos.CENTER); // Los botones van en el centro
+        menuButtons.setHgap(10); // Separación columnas
+        menuButtons.setVgap(10); // Separación filas
 
-        // Cada juego tiene su color: fondo claro + texto del mismo tono más oscuro
-        btnJ1.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: #1B5E20;"); // VERDE / verde oscuro
-        btnJ2.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;"); // AZUL / azul marino
-        btnJ3.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;"); // AMARILLO / mostaza
-        btnJ4.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;"); // ROSA / granate
+        menuRoot.setAlignment(Pos.CENTER); // El menú va en el centro de la ventana
+        menuRoot.setSpacing(10); // 10 de separación entre el título y los botones
 
-        // Fila 1 (HBox horizontal): juegos 1 y 2
-        HBox fila1 = new HBox();
-        fila1.setSpacing(20);
-        fila1.setAlignment(Pos.CENTER);
-        fila1.getChildren().addAll(btnJ1, btnJ2);
+        Scene scene1 = new Scene(menuRoot, 600, 400); // Scene
 
-        // Fila 2 (HBox horizontal): juegos 3 y 4
-        HBox fila2 = new HBox();
-        fila2.setSpacing(20);
-        fila2.setAlignment(Pos.CENTER);
-        fila2.getChildren().addAll(btnJ3, btnJ4);
+        // PÁGINA 2 (scene2): PILLA AL TOPO (contador de clics)
+        BorderPane clicksRoot = new BorderPane();
 
-        // Montaje: título + fila1 + fila2 dentro del VBox, y el VBox dentro del fondo
-        rootMenu.getChildren().addAll(lblTitulo, fila1, fila2);
-        fondoMenu.getChildren().add(rootMenu);
-        Scene scMenu = new Scene(fondoMenu, 950, 600);
+        HBox topBar = new HBox();
+        AnchorPane field = new AnchorPane();
 
-        // =====================================================================
-        // 1. CONTADOR DE CLICS (BorderPane + HBox + AnchorPane)
-        // =====================================================================
+        Label lblClicks = new Label("Has pillado 0 topos"); // Marcador
 
-        // BorderPane: divide la pantalla en TOP, BOTTOM, LEFT, RIGHT y CENTER
-        BorderPane rootClics = new BorderPane();
-        rootClics.setStyle("-fx-background-color: black;"); // Fondo NEGRO
+        Button btnReset1 = new Button("Reiniciar");
+        Button btnBack1 = new Button("Volver");
+        Button btnClick = new Button("Topo");
 
-        // Barra superior (zona TOP) con el marcador y los botones de control
-        HBox topClics = new HBox();
-        topClics.setSpacing(20);
-        topClics.setAlignment(Pos.CENTER);
-        BorderPane.setMargin(topClics, new Insets(15, 10, 15, 10));
+        topBar.getChildren().addAll(
+                lblClicks,
+                btnReset1,
+                btnBack1
+        );
 
-        // Marcador de clics en BLANCO
-        Label lblPuntos = new Label("Clics: 0");
-        lblPuntos.setFont(new Font(20));
-        lblPuntos.setStyle("-fx-text-fill: white;");
+        topBar.setAlignment(Pos.CENTER);
+        topBar.setSpacing(10); // Separación entre las cosas
 
-        // Botón Reiniciar: GRIS AZULADO con texto blanco
-        Button btnReiniciarClics = new Button("Reiniciar");
-        btnReiniciarClics.setPrefSize(110, 35);
-        btnReiniciarClics.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white;");
+        field.getChildren().add(btnClick); // Metemos el topo en el campo
 
-        // Botón Volver: ROJO con texto blanco
-        Button btnVol1 = new Button("Volver al menú");
-        btnVol1.setPrefSize(140, 35);
-        btnVol1.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
+        // Hay 9 agujeros (3 columnas x 3 filas).
+        AnchorPane.setLeftAnchor(btnClick, 270.0); // A 270 del borde izquierdo
+        AnchorPane.setTopAnchor(btnClick, 140.0);  // A 140 del borde de arriba
 
-        topClics.getChildren().addAll(lblPuntos, btnReiniciarClics, btnVol1);
-        rootClics.setTop(topClics);
+        clicksRoot.setTop(topBar);
+        clicksRoot.setCenter(field);
 
-        // AnchorPane (zona CENTER): permite colocar el botón en coordenadas exactas
-        AnchorPane zonaClics = new AnchorPane();
+        BorderPane.setMargin(topBar, new Insets(10)); // Margen alrededor
 
-        // Botón objetivo: VERDE con texto verde oscuro
-        Button btnObj = new Button("¡Púlsame!");
-        btnObj.setPrefSize(120, 45);
-        btnObj.setFont(new Font(16));
-        btnObj.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: #1B5E20;");
-        // Posición inicial: 400 px desde la izquierda y 200 px desde arriba
-        AnchorPane.setLeftAnchor(btnObj, 400.0);
-        AnchorPane.setTopAnchor(btnObj, 200.0);
+        btnClick.setOnAction(e -> {
+            clicks++;
+            lblClicks.setText("Has pillado " + clicks + " topos"); // Actualiza el marcador
 
-        // Evento de acción: suma clics y mueve el botón dentro de los límites actuales
-        btnObj.setOnAction(e -> {
-            clics++;
-            lblPuntos.setText("Clics: " + clics);
-
-            // Espacio libre = tamaño de la zona - tamaño del botón (para que no se salga)
-            int maxAncho = (int) (zonaClics.getWidth() - btnObj.getWidth());
-            int maxAlto = (int) (zonaClics.getHeight() - btnObj.getHeight());
-            // Mínimo de 50 para que nextInt() nunca reciba 0 o un negativo
-            if (maxAncho < 50) maxAncho = 50;
-            if (maxAlto < 50) maxAlto = 50;
-
-            // Nueva posición aleatoria
-            AnchorPane.setLeftAnchor(btnObj, (double) rnd.nextInt(maxAncho));
-            AnchorPane.setTopAnchor(btnObj, (double) rnd.nextInt(maxAlto));
+            AnchorPane.setLeftAnchor(btnClick, 100.0 + random.nextInt(3) * 170);
+            AnchorPane.setTopAnchor(btnClick, 40.0 + random.nextInt(3) * 100);
         });
 
-        // Reiniciar: contador a 0 y botón de vuelta a su posición inicial
-        btnReiniciarClics.setOnAction(e -> {
-            clics = 0;
-            lblPuntos.setText("Clics: 0");
-            AnchorPane.setLeftAnchor(btnObj, 400.0);
-            AnchorPane.setTopAnchor(btnObj, 200.0);
+        btnReset1.setOnAction(e -> { // Pulso Reiniciar
+            clicks = 0; // Contador en 0
+            lblClicks.setText("Has pillado 0 topos");
         });
 
-        // Listener de tamaño de ventana (UT1f) para evitar que el botón quede fuera si se reduce:
-        // cada vez que cambia el ancho de la ventana, el botón se recoloca a 100 px de la izquierda
+        // Listener para el cambio del ancho en la ventana
         stage.widthProperty().addListener((obs, oldW, newW) -> {
-            AnchorPane.setLeftAnchor(btnObj, 100.0);
+            System.out.println("Nueva anchura: " + newW);
         });
 
-        zonaClics.getChildren().add(btnObj);
-        rootClics.setCenter(zonaClics);
-        Scene scClics = new Scene(rootClics, 950, 600);
+        Scene scene2 = new Scene(clicksRoot, 600, 400);
 
-        // =====================================================================
-        // 2. CALCULADORA DE DOS NÚMEROS (StackPane + GridPane + HBox)
-        // =====================================================================
+        // PÁGINA 3 (scene3): CALCULADORA
+        GridPane calcRoot = new GridPane();
 
-        // Fondo NEGRO
-        StackPane fondoCalc = new StackPane();
-        fondoCalc.setStyle("-fx-background-color: black;");
+        Label lblNumber1 = new Label("Número 1:");
+        Label lblNumber2 = new Label("Número 2:");
+        Label lblResult = new Label("Resultado:");
+        Label lblTotal = new Label(""); // Al lado sale el número. Empieza vacío
 
-        // GridPane: rejilla de filas y columnas
-        GridPane rootCalc = new GridPane();
-        rootCalc.setHgap(15); // Separación horizontal entre columnas
-        rootCalc.setVgap(15); // Separación vertical entre filas
-        rootCalc.setAlignment(Pos.CENTER);
+        TextField txtNumber1 = new TextField();
+        TextField txtNumber2 = new TextField();
 
-        // Título en BLANCO
-        Label lblTituloCalc = new Label("CALCULADORA");
-        lblTituloCalc.setFont(new Font(24));
-        lblTituloCalc.setStyle("-fx-text-fill: white;");
+        Button btnAdd = new Button("+");
+        Button btnSubtract = new Button("-");
+        Button btnMultiply = new Button("*");
+        Button btnDivide = new Button("/");
+        Button btnBack2 = new Button("Volver");
 
-        // Etiqueta BLANCA + caja de texto (blanca por defecto) para el número 1
-        Label lblN1 = new Label("Número 1:");
-        lblN1.setFont(new Font(16));
-        lblN1.setStyle("-fx-text-fill: white;");
-        TextField txtN1 = new TextField();
+        // Las columnas y filas empiezan en 0
+        calcRoot.add(lblNumber1, 0, 0); // Columna 0, fila 0
+        calcRoot.add(txtNumber1, 1, 0); // Columna 1, fila 0 (al lado del texto)
 
-        // Etiqueta BLANCA + caja de texto para el número 2
-        Label lblN2 = new Label("Número 2:");
-        lblN2.setFont(new Font(16));
-        lblN2.setStyle("-fx-text-fill: white;");
-        TextField txtN2 = new TextField();
+        calcRoot.add(lblNumber2, 0, 1);
+        calcRoot.add(txtNumber2, 1, 1);
 
-        // HBox con los botones de operación en horizontal
-        HBox boxCalc = new HBox();
-        boxCalc.setSpacing(15);
-        boxCalc.setAlignment(Pos.CENTER);
+        calcRoot.add(btnAdd, 0, 2);
+        calcRoot.add(btnSubtract, 1, 2);
+        calcRoot.add(btnMultiply, 0, 3);
+        calcRoot.add(btnDivide, 1, 3);
 
-        Button btnSum = new Button("+");
-        Button btnRes = new Button("-");
-        Button btnMul = new Button("*");
-        Button btnDiv = new Button("/");
-        Button btnLimpiarCalc = new Button("C"); // Limpiar
+        calcRoot.add(lblResult, 0, 4);
+        calcRoot.add(lblTotal, 1, 4); // Al lado de "Resultado:", igual que las cajas al lado de "Número 1:"
 
-        // Botones cuadrados pequeños (50 x 40)
-        btnSum.setPrefSize(50, 40);
-        btnRes.setPrefSize(50, 40);
-        btnMul.setPrefSize(50, 40);
-        btnDiv.setPrefSize(50, 40);
-        btnLimpiarCalc.setPrefSize(50, 40);
+        calcRoot.add(btnBack2, 0, 5, 2, 1);
 
-        btnSum.setFont(new Font(16));
-        btnRes.setFont(new Font(16));
-        btnMul.setFont(new Font(16));
-        btnDiv.setFont(new Font(16));
-        btnLimpiarCalc.setFont(new Font(16));
+        calcRoot.setAlignment(Pos.CENTER);
+        calcRoot.setHgap(10);
+        calcRoot.setVgap(10);
 
-        // Operaciones en AZUL con texto azul marino; "C" en GRIS AZULADO con texto blanco
-        btnSum.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnRes.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnMul.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnDiv.setStyle("-fx-background-color: #2196F3; -fx-text-fill: #0D47A1;");
-        btnLimpiarCalc.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white;");
+        btnAdd.setOnAction(e -> { // Cuando pulsas +
+            int number1 = Integer.parseInt(txtNumber1.getText()); // Coge el texto de la caja y lo pasa a número
+            int number2 = Integer.parseInt(txtNumber2.getText());
+            lblTotal.setText("" + (number1 + number2));
+        });
 
-        boxCalc.getChildren().addAll(btnSum, btnRes, btnMul, btnDiv, btnLimpiarCalc);
+        btnSubtract.setOnAction(e -> {
+            int number1 = Integer.parseInt(txtNumber1.getText());
+            int number2 = Integer.parseInt(txtNumber2.getText());
+            lblTotal.setText("" + (number1 - number2));
+        });
 
-        // Resultado en BLANCO
-        Label lblResCalc = new Label("Resultado: ");
-        lblResCalc.setFont(new Font(18));
-        lblResCalc.setStyle("-fx-text-fill: white;");
+        btnMultiply.setOnAction(e -> {
+            int number1 = Integer.parseInt(txtNumber1.getText());
+            int number2 = Integer.parseInt(txtNumber2.getText());
+            lblTotal.setText("" + (number1 * number2));
+        });
 
-        // Botón Volver: ROJO con texto blanco
-        Button btnVol2 = new Button("Volver al menú");
-        btnVol2.setPrefSize(140, 35);
-        btnVol2.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
-
-        // SUMA: convierte los textos a double; si no son números, salta NumberFormatException
-        btnSum.setOnAction(e -> {
-            try {
-                double n1 = Double.parseDouble(txtN1.getText());
-                double n2 = Double.parseDouble(txtN2.getText());
-                lblResCalc.setText("Resultado: " + (n1 + n2));
-            } catch (NumberFormatException ex) {
-                lblResCalc.setText("Error: Introduce dos números válidos");
+        btnDivide.setOnAction(e -> {
+            int number1 = Integer.parseInt(txtNumber1.getText());
+            int number2 = Integer.parseInt(txtNumber2.getText());
+            if (number2 == 0) { // Si el segundo número es 0...
+                lblTotal.setText("¿Entre 0? Eso no se puede, listillo"); // No dividimos, que da error
+            } else { // Si no es 0...
+                lblTotal.setText("" + (number1 / number2));   // Dividimos normal
             }
         });
 
-        // RESTA
-        btnRes.setOnAction(e -> {
-            try {
-                double n1 = Double.parseDouble(txtN1.getText());
-                double n2 = Double.parseDouble(txtN2.getText());
-                lblResCalc.setText("Resultado: " + (n1 - n2));
-            } catch (NumberFormatException ex) {
-                lblResCalc.setText("Error: Introduce dos números válidos");
+        Scene scene3 = new Scene(calcRoot, 600, 400); // Creamos la escena de la calculadora
+
+
+        // PÁGINA 4 (scene4): PIEDRA, PAPEL, TIJERA, LAGARTO O SPOCK
+        VBox rpsRoot = new VBox(); // Layout principal: una cosa debajo de otra
+        HBox options = new HBox(); // Fila con los 5 botones para elegir
+
+        Label lblRpsTitle = new Label("Piedra, papel, tijera, lagarto o Spock");
+        Label lblRpsResult = new Label("Elige, que Antonio está esperando"); // Aquí sale quién gana
+
+        Button btnRock = new Button("Piedra");
+        Button btnPaper = new Button("Papel");
+        Button btnScissors = new Button("Tijera");
+        Button btnLizard = new Button("Lagarto");
+        Button btnSpock = new Button("Spock");
+        Button btnBack3 = new Button("Volver");
+
+        // Metemos los 5 botones en la fila
+        options.getChildren().addAll(
+                btnRock,
+                btnPaper,
+                btnScissors,
+                btnLizard,
+                btnSpock
+        );
+
+        options.setAlignment(Pos.CENTER); // La fila va centrada
+        options.setSpacing(10);           // 10 de separación entre botones
+
+        // Metemos todo en el VBox, de arriba abajo
+        rpsRoot.getChildren().addAll(
+                lblRpsTitle,
+                options,
+                lblRpsResult,
+                btnBack3
+        );
+
+        rpsRoot.setAlignment(Pos.CENTER); // Todo en el centro
+        rpsRoot.setSpacing(10);           // 10 de separación entre cada cosa
+
+        // Lo que saca Antonio: 0 = piedra, 1 = papel, 2 = tijera, 3 = lagarto, 4 = Spock
+
+        btnRock.setOnAction(e -> {        // Cuando tú sacas piedra...
+            int pc = random.nextInt(5); // Antonio saca un número al azar del 0 al 4
+            if (pc == 0) {              // Si Antonio saca piedra
+                lblRpsResult.setText("Antonio sacó piedra. Has empatado");
+            } else if (pc == 1) {       // Si saca papel
+                lblRpsResult.setText("Antonio sacó papel. Pierdes por tonto");
+            } else if (pc == 2) {       // Si saca tijera
+                lblRpsResult.setText("Antonio sacó tijera. Ganaste porque hiciste trampa");
+            } else if (pc == 3) {       // Si saca lagarto
+                lblRpsResult.setText("Antonio sacó lagarto. Ganaste porque hiciste trampa");
+            } else {                    // Si no es ninguno de los de arriba, es el 4: Spock
+                lblRpsResult.setText("Antonio sacó Spock. Pierdes por tonto");
             }
         });
 
-        // MULTIPLICACIÓN
-        btnMul.setOnAction(e -> {
-            try {
-                double n1 = Double.parseDouble(txtN1.getText());
-                double n2 = Double.parseDouble(txtN2.getText());
-                lblResCalc.setText("Resultado: " + (n1 * n2));
-            } catch (NumberFormatException ex) {
-                lblResCalc.setText("Error: Introduce dos números válidos");
-            }
-        });
-
-        // DIVISIÓN: además comprueba la división entre 0
-        btnDiv.setOnAction(e -> {
-            try {
-                double n1 = Double.parseDouble(txtN1.getText());
-                double n2 = Double.parseDouble(txtN2.getText());
-                if (n2 == 0) {
-                    lblResCalc.setText("Error: No se puede dividir entre 0");
-                } else {
-                    lblResCalc.setText("Resultado: " + (n1 / n2));
-                }
-            } catch (NumberFormatException ex) {
-                lblResCalc.setText("Error: Introduce dos números válidos");
-            }
-        });
-
-        // LIMPIAR: vacía las cajas y el resultado
-        btnLimpiarCalc.setOnAction(e -> {
-            txtN1.setText("");
-            txtN2.setText("");
-            lblResCalc.setText("Resultado: ");
-        });
-
-        // Uso de colspan en GridPane (UT1e)
-        // add(nodo, columna, fila, colspan, rowspan)
-        rootCalc.add(lblTituloCalc, 0, 0, 2, 1); // Fila 0: título ocupando 2 columnas
-        rootCalc.add(lblN1, 0, 1);               // Fila 1: etiqueta | caja
-        rootCalc.add(txtN1, 1, 1);
-        rootCalc.add(lblN2, 0, 2);               // Fila 2: etiqueta | caja
-        rootCalc.add(txtN2, 1, 2);
-        rootCalc.add(boxCalc, 0, 3, 2, 1);       // Fila 3: botones (2 columnas)
-        rootCalc.add(lblResCalc, 0, 4, 2, 1);    // Fila 4: resultado (2 columnas)
-        rootCalc.add(btnVol2, 0, 5, 2, 1);       // Fila 5: volver (2 columnas)
-
-        fondoCalc.getChildren().add(rootCalc);
-        Scene scCalc = new Scene(fondoCalc, 950, 600);
-
-        // =====================================================================
-        // 3. PIEDRA, PAPEL O TIJERA (StackPane + VBox + HBox)
-        // =====================================================================
-
-        // Fondo NEGRO
-        StackPane fondoPPT = new StackPane();
-        fondoPPT.setStyle("-fx-background-color: black;");
-
-        // VBox vertical centrado
-        VBox rootPPT = new VBox();
-        rootPPT.setSpacing(20);
-        rootPPT.setAlignment(Pos.CENTER);
-
-        // Título en BLANCO
-        Label lblTituloPPT = new Label("PIEDRA, PAPEL O TIJERA");
-        lblTituloPPT.setFont(new Font(24));
-        lblTituloPPT.setStyle("-fx-text-fill: white;");
-
-        // Mensaje de resultado en BLANCO (cambia tras cada jugada)
-        Label lblResPPT = new Label("Elige una opción:");
-        lblResPPT.setFont(new Font(18));
-        lblResPPT.setStyle("-fx-text-fill: white;");
-
-        // HBox con las tres opciones en horizontal
-        HBox boxPPT = new HBox();
-        boxPPT.setSpacing(15);
-        boxPPT.setAlignment(Pos.CENTER);
-
-        Button btnPie = new Button("Piedra");
-        Button btnPap = new Button("Papel");
-        Button btnTij = new Button("Tijera");
-        Button btnVol3 = new Button("Volver al menú");
-
-        btnPie.setPrefSize(120, 45);
-        btnPap.setPrefSize(120, 45);
-        btnTij.setPrefSize(120, 45);
-        btnVol3.setPrefSize(140, 35);
-
-        btnPie.setFont(new Font(16));
-        btnPap.setFont(new Font(16));
-        btnTij.setFont(new Font(16));
-
-        // Opciones en AMARILLO con texto mostaza oscuro; Volver en ROJO
-        btnPie.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;");
-        btnPap.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;");
-        btnTij.setStyle("-fx-background-color: #FFCA28; -fx-text-fill: #8D6E00;");
-        btnVol3.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
-
-        // 0 = Piedra, 1 = Papel, 2 = Tijera
-        // En cada botón la CPU elige al azar y se compara con la jugada del usuario
-
-        // El usuario elige PIEDRA
-        btnPie.setOnAction(e -> {
-            int cpu = rnd.nextInt(3); // 0, 1 o 2
-            if (cpu == 0) {
-                lblResPPT.setText("CPU: Piedra -> Empate");
-            } else if (cpu == 1) {
-                lblResPPT.setText("CPU: Papel -> Pierdes");   // Papel envuelve piedra
+        btnPaper.setOnAction(e -> {
+            int pc = random.nextInt(5);
+            if (pc == 0) {
+                lblRpsResult.setText("Antonio sacó piedra. Ganaste porque hiciste trampa");
+            } else if (pc == 1) {
+                lblRpsResult.setText("Antonio sacó papel. Has empatado");
+            } else if (pc == 2) {
+                lblRpsResult.setText("Antonio sacó tijera. Pierdes por tonto");
+            } else if (pc == 3) {
+                lblRpsResult.setText("Antonio sacó lagarto. Pierdes por tonto");
             } else {
-                lblResPPT.setText("CPU: Tijera -> ¡Ganas!");  // Piedra rompe tijera
+                lblRpsResult.setText("Antonio sacó Spock. Ganaste porque hiciste trampa");
             }
         });
 
-        // El usuario elige PAPEL
-        btnPap.setOnAction(e -> {
-            int cpu = rnd.nextInt(3);
-            if (cpu == 0) {
-                lblResPPT.setText("CPU: Piedra -> ¡Ganas!");  // Papel envuelve piedra
-            } else if (cpu == 1) {
-                lblResPPT.setText("CPU: Papel -> Empate");
+        btnScissors.setOnAction(e -> {
+            int pc = random.nextInt(5);
+            if (pc == 0) {
+                lblRpsResult.setText("Antonio sacó piedra. Pierdes por tonto");
+            } else if (pc == 1) {
+                lblRpsResult.setText("Antonio sacó papel. Ganaste porque hiciste trampa");
+            } else if (pc == 2) {
+                lblRpsResult.setText("Antonio sacó tijera. Has empatado");
+            } else if (pc == 3) {
+                lblRpsResult.setText("Antonio sacó lagarto. Ganaste porque hiciste trampa");
             } else {
-                lblResPPT.setText("CPU: Tijera -> Pierdes");  // Tijera corta papel
+                lblRpsResult.setText("Antonio sacó Spock. Pierdes por tonto");
             }
         });
 
-        // El usuario elige TIJERA
-        btnTij.setOnAction(e -> {
-            int cpu = rnd.nextInt(3);
-            if (cpu == 0) {
-                lblResPPT.setText("CPU: Piedra -> Pierdes");  // Piedra rompe tijera
-            } else if (cpu == 1) {
-                lblResPPT.setText("CPU: Papel -> ¡Ganas!");   // Tijera corta papel
+        btnLizard.setOnAction(e -> {
+            int pc = random.nextInt(5);
+            if (pc == 0) {
+                lblRpsResult.setText("Antonio sacó piedra. Pierdes por tonto");
+            } else if (pc == 1) {
+                lblRpsResult.setText("Antonio sacó papel. Ganaste porque hiciste trampa");
+            } else if (pc == 2) {
+                lblRpsResult.setText("Antonio sacó tijera. Pierdes por tonto");
+            } else if (pc == 3) {
+                lblRpsResult.setText("Antonio sacó lagarto. Has empatado");
             } else {
-                lblResPPT.setText("CPU: Tijera -> Empate");
+                lblRpsResult.setText("Antonio sacó Spock. Ganaste porque hiciste trampa");
             }
         });
 
-        // Montaje: título, resultado, fila de botones y Volver
-        boxPPT.getChildren().addAll(btnPie, btnPap, btnTij);
-        rootPPT.getChildren().addAll(lblTituloPPT, lblResPPT, boxPPT, btnVol3);
-        fondoPPT.getChildren().add(rootPPT);
-        Scene scPPT = new Scene(fondoPPT, 950, 600);
+        btnSpock.setOnAction(e -> {
+            int pc = random.nextInt(5);
+            if (pc == 0) {
+                lblRpsResult.setText("Antonio sacó piedra. Ganaste porque hiciste trampa");
+            } else if (pc == 1) {
+                lblRpsResult.setText("Antonio sacó papel. Pierdes por tonto");
+            } else if (pc == 2) {
+                lblRpsResult.setText("Antonio sacó tijera. Ganaste porque hiciste trampa");
+            } else if (pc == 3) {
+                lblRpsResult.setText("Antonio sacó lagarto. Pierdes por tonto");
+            } else {
+                lblRpsResult.setText("Antonio sacó Spock. Has empatado");
+            }
+        });
 
-        // =====================================================================
-        // 4. QUIZ DE 5 PREGUNTAS (StackPane + VBox + HBox)
-        // =====================================================================
+        Scene scene4 = new Scene(rpsRoot, 600, 400); // Creamos la escena de piedra, papel...
 
-        // Fondo NEGRO
-        StackPane fondoQuiz = new StackPane();
-        fondoQuiz.setStyle("-fx-background-color: black;");
 
-        // VBox vertical con relleno interior de 20 px
-        VBox rootQuiz = new VBox();
-        rootQuiz.setSpacing(15);
-        rootQuiz.setAlignment(Pos.CENTER);
-        rootQuiz.setPadding(new Insets(20));
+        // PÁGINA 5 (scene5): QUIZ
+        VBox quizRoot = new VBox();     // Layout principal: una cosa debajo de otra
+        HBox quizButtons = new HBox();  // Fila de abajo con Siguiente, Reiniciar y Volver
 
-        // Texto de la pregunta en BLANCO
-        Label lblPreg = new Label("1. ¿Qué método inicia la aplicación JavaFX?");
-        lblPreg.setFont(new Font(18));
-        lblPreg.setStyle("-fx-text-fill: white;");
+        Label lblQuestion = new Label("1. ¿Qué método inicia la aplicación JavaFX?"); // La pregunta
+        Label lblAnswer = new Label(""); // Aquí sale si has acertado. Empieza vacío
 
-        // Mensaje de estado (correcto / incorrecto) en BLANCO
-        Label lblEstQuiz = new Label("Elige una respuesta");
-        lblEstQuiz.setFont(new Font(15));
-        lblEstQuiz.setStyle("-fx-text-fill: white;");
-
-        // Las tres respuestas (el texto cambia en cada pregunta)
-        Button btnA = new Button("A) start()");
+        Button btnA = new Button("A) start()");  // Las 3 respuestas son botones
         Button btnB = new Button("B) launch()");
         Button btnC = new Button("C) init()");
 
-        // HBox con los botones de control abajo
-        HBox boxControlQuiz = new HBox();
-        boxControlQuiz.setSpacing(15);
-        boxControlQuiz.setAlignment(Pos.CENTER);
+        Button btnNext = new Button("Venga va a la siguiente");
+        Button btnReset4 = new Button("Reiniciar");
+        Button btnBack4 = new Button("Volver");
 
-        Button btnSig = new Button("Siguiente pregunta");
-        Button btnRei = new Button("Reiniciar Quiz");
-        Button btnVol4 = new Button("Volver al menú");
+        // Metemos los 3 botones de abajo en la fila
+        quizButtons.getChildren().addAll(
+                btnNext,
+                btnReset4,
+                btnBack4
+        );
 
-        boxControlQuiz.getChildren().addAll(btnSig, btnRei, btnVol4);
+        quizButtons.setAlignment(Pos.CENTER); // La fila va centrada
+        quizButtons.setSpacing(10);           // 10 de separación entre botones
 
-        btnA.setPrefSize(220, 40);
-        btnB.setPrefSize(220, 40);
-        btnC.setPrefSize(220, 40);
-        btnSig.setPrefSize(170, 35);
-        btnRei.setPrefSize(140, 35);
-        btnVol4.setPrefSize(140, 35);
+        // Metemos todo en el VBox, de arriba abajo
+        quizRoot.getChildren().addAll(
+                lblQuestion,
+                btnA,
+                btnB,
+                btnC,
+                lblAnswer,
+                quizButtons
+        );
 
-        btnA.setFont(new Font(14));
-        btnB.setFont(new Font(14));
-        btnC.setFont(new Font(14));
+        quizRoot.setAlignment(Pos.CENTER);      // Todo en el centro
+        quizRoot.setSpacing(10);                // 10 de separación entre cada cosa
+        quizRoot.setPadding(new Insets(20));    // 20 de margen por dentro, por los 4 lados
 
-        // Respuestas en ROSA con texto granate
-        btnA.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;");
-        btnB.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;");
-        btnC.setStyle("-fx-background-color: #F06292; -fx-text-fill: #880E4F;");
-        // Siguiente en VERDE, Reiniciar en GRIS AZULADO, Volver en ROJO (los tres con texto blanco)
-        btnSig.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
-        btnRei.setStyle("-fx-background-color: #607D8B; -fx-text-fill: white;");
-        btnVol4.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
-
-        // Respuesta A: si es la correcta suma un acierto.
-        // Después desactiva A, B y C para que no se pueda responder dos veces.
-        btnA.setOnAction(e -> {
-            if (correcta == 1) {
-                aciertos++;
-                lblEstQuiz.setText("¡Correcto! Pulsa Siguiente");
-            } else {
-                lblEstQuiz.setText("Incorrecto. Pulsa Siguiente");
+        btnA.setOnAction(e -> {        // Cuando pulsas la A...
+            if (correctOption == 1) {  // Si la buena es la A (la 1)
+                score++;               // Suma 1 acierto
+                lblAnswer.setText("Ole ole y ole los caracoles!!");
+            } else {                   // Si no es la A, has fallado
+                lblAnswer.setText("Mal no, FATAL, pero vuelve a intentarlo");
             }
-            btnA.setDisable(true);
-            btnB.setDisable(true);
-            btnC.setDisable(true);
+            correctOption = 0;         // Ya has respondido: ponemos 0 para que ningún botón vuelva a sumar
         });
 
-        // Respuesta B (misma lógica)
         btnB.setOnAction(e -> {
-            if (correcta == 2) {
-                aciertos++;
-                lblEstQuiz.setText("¡Correcto! Pulsa Siguiente");
+            if (correctOption == 2) {
+                score++;
+                lblAnswer.setText("Ole ole y ole los caracoles!!");
             } else {
-                lblEstQuiz.setText("Incorrecto. Pulsa Siguiente");
+                lblAnswer.setText("Mal no, FATAL, pero vuelve a intentarlo");
             }
-            btnA.setDisable(true);
-            btnB.setDisable(true);
-            btnC.setDisable(true);
+            correctOption = 0;
         });
 
-        // Respuesta C (misma lógica)
         btnC.setOnAction(e -> {
-            if (correcta == 3) {
-                aciertos++;
-                lblEstQuiz.setText("¡Correcto! Pulsa Siguiente");
+            if (correctOption == 3) {
+                score++;
+                lblAnswer.setText("Ole ole y ole los caracoles!!");
             } else {
-                lblEstQuiz.setText("Incorrecto. Pulsa Siguiente");
+                lblAnswer.setText("Mal no, FATAL, pero vuelve a intentarlo");
             }
-            btnA.setDisable(true);
-            btnB.setDisable(true);
-            btnC.setDisable(true);
+            correctOption = 0;
         });
 
-        // SIGUIENTE: avanza de pregunta, reactiva las respuestas y cambia textos
-        btnSig.setOnAction(e -> {
-            numPreg++;
-            lblEstQuiz.setText("Elige una respuesta");
-            btnA.setDisable(false);
-            btnB.setDisable(false);
-            btnC.setDisable(false);
+        btnNext.setOnAction(e -> {
+            question++; // Suma 1 a question: pasamos a la siguiente pregunta
+            lblAnswer.setText(""); // Borra el "Ole ole..." o el "Mal no, FATAL..." porque le ponemos un texto vacío
 
-            if (numPreg == 2) {
-                lblPreg.setText("2. ¿Qué componente representa la ventana?");
-                btnA.setText("A) Scene");
-                btnB.setText("B) Stage");
-                btnC.setText("C) Node");
-                correcta = 2; // B
-            } else if (numPreg == 3) {
-                lblPreg.setText("3. ¿Qué layout coloca nodos en filas y columnas?");
+            if (question == 2) { // Si estamos en la pregunta 2
+                lblQuestion.setText("2. ¿Qué componente representa la ventana?"); // Cambia el texto de la pregunta
+                btnA.setText("A) Scene");   // Cambia el texto del botón A
+                btnB.setText("B) Stage");   // Cambia el texto del botón B
+                btnC.setText("C) Node");    // Cambia el texto del botón C
+                correctOption = 2;          // La respuesta buena es la B (1 = A, 2 = B, 3 = C)
+            } else if (question == 3) {
+                lblQuestion.setText("3. ¿Qué layout coloca nodos en filas y columnas?");
                 btnA.setText("A) GridPane");
                 btnB.setText("B) VBox");
                 btnC.setText("C) FlowPane");
-                correcta = 1; // A
-            } else if (numPreg == 4) {
-                lblPreg.setText("4. ¿Qué layout divide la ventana en 5 zonas?");
+                correctOption = 1;
+            } else if (question == 4) {
+                lblQuestion.setText("4. ¿Qué layout divide la ventana en 5 zonas?");
                 btnA.setText("A) StackPane");
                 btnB.setText("B) BorderPane");
                 btnC.setText("C) AnchorPane");
-                correcta = 2; // B
-            } else if (numPreg == 5) {
-                lblPreg.setText("5. ¿Qué método cambia la pantalla del Stage?");
+                correctOption = 2;
+            } else if (question == 5) {
+                lblQuestion.setText("5. ¿Qué método cambia la pantalla del Stage?");
                 btnA.setText("A) setScene()");
                 btnB.setText("B) show()");
                 btnC.setText("C) addAll()");
-                correcta = 1; // A
-            } else {
-                // Pasada la pregunta 5: fin del quiz, se muestra la nota
-                // y se bloquean las respuestas y el botón Siguiente
-                lblPreg.setText("Fin del Quiz. Aciertos: " + aciertos + " de 5");
-                lblEstQuiz.setText("Pulsa Reiniciar Quiz para volver a jugar");
-                btnA.setDisable(true);
-                btnB.setDisable(true);
-                btnC.setDisable(true);
-                btnSig.setDisable(true);
+                correctOption = 1;
+            } else {                // Si no es ninguna (ya pasamos la 5), se acaba el quiz
+                lblQuestion.setText("Se acabó. Has acertado " + score + " de 5"); // En vez de pregunta, muestra cuántas has acertado
+                correctOption = 0;  // Ningún botón es el 0, así que pulsar A, B o C ya no suma puntos
             }
         });
 
-        // REINICIAR: vuelve todo al estado de la pregunta 1
-        btnRei.setOnAction(e -> {
-            numPreg = 1;
-            aciertos = 0;
-            correcta = 2; // En la pregunta 1 la correcta es B
-            lblPreg.setText("1. ¿Qué método inicia la aplicación JavaFX?");
-            btnA.setText("A) start()");
+        btnReset4.setOnAction(e -> {   // Cuando pulsas Reiniciar, todo vuelve a como al principio
+            question = 1;              // Volvemos a la pregunta 1
+            score = 0;                 // Los aciertos vuelven a 0
+            correctOption = 2;         // En la pregunta 1 la buena es la B
+            lblQuestion.setText("1. ¿Qué método inicia la aplicación JavaFX?"); // Ponemos otra vez la pregunta 1
+            btnA.setText("A) start()");                                          // Y sus respuestas
             btnB.setText("B) launch()");
             btnC.setText("C) init()");
-            lblEstQuiz.setText("Quiz reiniciado");
-            btnA.setDisable(false);
-            btnB.setDisable(false);
-            btnC.setDisable(false);
-            btnSig.setDisable(false);
+            lblAnswer.setText("");     // Borra el mensaje porque le ponemos un texto vacío
         });
 
-        // Montaje: pregunta, A, B, C, estado y fila de control
-        rootQuiz.getChildren().addAll(lblPreg, btnA, btnB, btnC, lblEstQuiz, boxControlQuiz);
-        fondoQuiz.getChildren().add(rootQuiz);
-        Scene scQuiz = new Scene(fondoQuiz, 950, 600);
+        Scene scene5 = new Scene(quizRoot, 600, 400); // Creamos la escena del quiz
 
-        // =====================================================================
-        // NAVEGACIÓN ENTRE ESCENAS (stage.setScene)
-        // =====================================================================
 
-        // Desde el menú se abre cada juego
-        btnJ1.setOnAction(e -> stage.setScene(scClics));
-        btnJ2.setOnAction(e -> stage.setScene(scCalc));
-        btnJ3.setOnAction(e -> stage.setScene(scPPT));
-        btnJ4.setOnAction(e -> stage.setScene(scQuiz));
+        // Cambiar de escena
 
-        // Desde cada juego, el botón rojo vuelve al menú
-        btnVol1.setOnAction(e -> stage.setScene(scMenu));
-        btnVol2.setOnAction(e -> stage.setScene(scMenu));
-        btnVol3.setOnAction(e -> stage.setScene(scMenu));
-        btnVol4.setOnAction(e -> stage.setScene(scMenu));
+        btnGame1.setOnAction(e -> stage.setScene(scene2)); // Menú -> Pilla al topo
+        btnGame2.setOnAction(e -> stage.setScene(scene3)); // Menú -> Calculadora
+        btnGame3.setOnAction(e -> stage.setScene(scene4)); // Menú -> Piedra, papel, tijera, lagarto o Spock
+        btnGame4.setOnAction(e -> stage.setScene(scene5)); // Menú -> Quiz
 
-        // Configuración final de la ventana y arranque mostrando el menú
-        stage.setTitle("Minijuegos DAM");
-        stage.setScene(scMenu);
-        stage.setWidth(950);
-        stage.setHeight(600);
-        stage.show();
+        btnBack1.setOnAction(e -> stage.setScene(scene1)); // Pilla al topo -> Menú
+        btnBack2.setOnAction(e -> stage.setScene(scene1)); // Calculadora -> Menú
+        btnBack3.setOnAction(e -> stage.setScene(scene1)); // Piedra, papel... -> Menú
+        btnBack4.setOnAction(e -> stage.setScene(scene1)); // Quiz -> Menú
+
+        stage.setTitle("Minijuegos"); // Título de la ventana
+        stage.setScene(scene1);       // Al abrir, sale el menú
+        stage.show();                 // Enseña la ventana
+    }
+
+    public static void main(String[] args) {
+        launch(); // Arranca JavaFX, que llama a start()
     }
 }
 ```
