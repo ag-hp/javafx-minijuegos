@@ -442,7 +442,7 @@ public class MinigameApplication extends Application {
             }
         });
 
-        // Reiniciar deja todo como al principio
+        // Reinicia todo el quiz
         btnReset4.setOnAction(e -> {
             question = 1;
             score = 0;
