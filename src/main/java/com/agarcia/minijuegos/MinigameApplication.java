@@ -104,10 +104,10 @@ public class MinigameApplication extends Application {
             lblClicks.setText("Has pillado " + clicks + " topos");
 
             // Topo a un sitio al azar
-            double positionX = random.nextInt(550); // Coge un número al azar del 0 al 550
-            double positionY = random.nextInt(328);
-            AnchorPane.setLeftAnchor(btnClick, positionX);
-            AnchorPane.setTopAnchor(btnClick, positionY);
+            double x = random.nextInt(550); // Coge un número al azar del 0 al 550
+            double y = random.nextInt(328);
+            AnchorPane.setLeftAnchor(btnClick, x);
+            AnchorPane.setTopAnchor(btnClick, y);
         });
 
         // Contador a 0
