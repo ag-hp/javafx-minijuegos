@@ -417,7 +417,7 @@ public class MinigameApplication extends Application {
                 btnA.setText("A) Scene"); // y las respuestas
                 btnB.setText("B) Stage");
                 btnC.setText("C) Node");
-                correctOption = 2; // Ahora la buena es la B
+                correctOption = 2; // Correcta la B
             } else if (question == 3) {
                 lblQuestion.setText("3. ¿Qué layout coloca nodos en filas y columnas?");
                 btnA.setText("A) GridPane");
