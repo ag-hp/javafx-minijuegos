@@ -51,7 +51,7 @@ Para ejecutarla hay que lanzar `Launcher.java`.
 
 ### 4. Quiz
 - 5 preguntas sobre JavaFX con tres respuestas (**A / B / C**).
-- Botones **Venga va a la siguiente**, **Reiniciar** y **Volver**.
+- Botones **Siguiente**, **Reiniciar** y **Volver**.
 
 ---
 
@@ -68,7 +68,7 @@ En cada muestra, el cuadrado de la **izquierda es el fondo** y el de la **derech
 | <img src="colores/azul.svg" alt="azul" height="18"> | `#2196F3` Azul | `#0D47A1` Azul marino | Botón *Calculadora* y botones `+ - * /` |
 | <img src="colores/amarillo.svg" alt="amarillo" height="18"> | `#FFCA28` Amarillo ámbar | `#8D6E00` Mostaza oscuro | Botón *Piedra, papel o Spock* y los 5 botones para elegir |
 | <img src="colores/rosa.svg" alt="rosa" height="18"> | `#F06292` Rosa | `#880E4F` Granate | Botón *Quiz* y respuestas A / B / C |
-| <img src="colores/verde-blanco.svg" alt="verde y blanco" height="18"> | `#4CAF50` Verde | `white` Blanco | Botón *Venga va a la siguiente* |
+| <img src="colores/verde-blanco.svg" alt="verde y blanco" height="18"> | `#4CAF50` Verde | `white` Blanco | Botón *Siguiente* |
 | <img src="colores/gris-blanco.svg" alt="gris azulado y blanco" height="18"> | `#607D8B` Gris azulado | `white` Blanco | Botones *Reiniciar* |
 | <img src="colores/rojo-blanco.svg" alt="rojo y blanco" height="18"> | `#f44336` Rojo | `white` Blanco | Todos los botones *Volver* |
 
@@ -395,7 +395,7 @@ public class MinigameApplication extends Application {
         Button btnB = new Button("B) launch()");
         Button btnC = new Button("C) init()");
 
-        Button btnNext = new Button("Venga va a la siguiente");
+        Button btnNext = new Button("Siguiente");
         Button btnReset4 = new Button("Reiniciar");
         Button btnBack4 = new Button("Volver");
 

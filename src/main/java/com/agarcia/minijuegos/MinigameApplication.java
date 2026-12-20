@@ -316,7 +316,7 @@ public class MinigameApplication extends Application {
         Button btnB = new Button("B) launch()");
         Button btnC = new Button("C) init()");
 
-        Button btnNext = new Button("Venga va a la siguiente");
+        Button btnNext = new Button("Siguiente");
         Button btnReset4 = new Button("Reiniciar");
         Button btnBack4 = new Button("Volver");
 
