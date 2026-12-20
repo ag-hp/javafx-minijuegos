@@ -64,8 +64,8 @@ public class MinigameApplication extends Application {
 
         menuButtons.setMaxWidth(340); // Con 340 de ancho solo caben 2 botones por fila
         menuButtons.setAlignment(Pos.CENTER);
-        menuButtons.setHgap(10); // Espacio entre bloques
-        menuButtons.setVgap(10); // Espacio entre bloques
+        menuButtons.setHgap(10); // Espacio entre columnas
+        menuButtons.setVgap(10); // Espacio entre filas
 
         root.setAlignment(Pos.CENTER); // Todo al centro
         root.setSpacing(10); // Espacio entre bloques
