@@ -497,23 +497,23 @@ public class MinigameApplication extends Application {
 
         // Cambiar de escena
 
-        btnGame1.setOnAction(e -> stage.setScene(scene2)); // Menú -> Pilla al topo
-        btnGame2.setOnAction(e -> stage.setScene(scene3)); // Menú -> Calculadora
-        btnGame3.setOnAction(e -> stage.setScene(scene4)); // Menú -> Piedra, papel o Spock
-        btnGame4.setOnAction(e -> stage.setScene(scene5)); // Menú -> Quiz
+        btnGame1.setOnAction(e -> stage.setScene(scene2));
+        btnGame2.setOnAction(e -> stage.setScene(scene3));
+        btnGame3.setOnAction(e -> stage.setScene(scene4));
+        btnGame4.setOnAction(e -> stage.setScene(scene5));
 
-        btnBack1.setOnAction(e -> stage.setScene(scene1)); // Pilla al topo -> Menú
-        btnBack2.setOnAction(e -> stage.setScene(scene1)); // Calculadora -> Menú
-        btnBack3.setOnAction(e -> stage.setScene(scene1)); // Piedra, papel... -> Menú
-        btnBack4.setOnAction(e -> stage.setScene(scene1)); // Quiz -> Menú
+        btnBack1.setOnAction(e -> stage.setScene(scene1));
+        btnBack2.setOnAction(e -> stage.setScene(scene1));
+        btnBack3.setOnAction(e -> stage.setScene(scene1));
+        btnBack4.setOnAction(e -> stage.setScene(scene1));
 
-        stage.setTitle("Minijuegos"); // Título de la ventana
-        stage.setScene(scene1);       // Al abrir, sale el menú
-        stage.show();                 // Enseña la ventana
+        stage.setTitle("Minijuegos");
+        stage.setScene(scene1);
+        stage.show();
     }
 
     public static void main(String[] args) {
-        launch(); // Arranca JavaFX y llama a start()
+        launch();
     }
 }
 ```
