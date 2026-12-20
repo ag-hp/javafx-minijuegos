@@ -115,7 +115,7 @@ public class MinigameApplication extends Application {
             lblClicks.setText("Has pillado 0 topos");
         });
 
-        // Saca por consola el ancho de la ventana cuando lo cambias
+        // Muestra el ancho nuevo de la ventana
         stage.widthProperty().addListener((obs, oldW, newW) -> {
             System.out.println("Nueva anchura: " + newW);
         });
