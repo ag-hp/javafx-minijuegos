@@ -40,6 +40,21 @@ Para ejecutarla hay que lanzar `Launcher.java`.
 - Barra de arriba (`HBox`) con el marcador **"Has pillado X topos"**, el botón **Reiniciar** y el botón **Volver**.
 - En el centro, un `AnchorPane` con el botón **Topo**: cada vez que lo pulsas suma uno y salta a una posición al azar con las anclas (`setLeftAnchor` / `setTopAnchor`).
 
+#### Cómo salta el topo
+
+```java
+double x = random.nextInt(550);
+double y = random.nextInt(328);
+AnchorPane.setLeftAnchor(btnClick, x);
+AnchorPane.setTopAnchor(btnClick, y);
+```
+
+- **`x`** es la distancia desde el borde **izquierdo** y **`y`** la distancia desde el borde de **arriba**, como los ejes de mates.
+- `random.nextInt(550)` da un número al azar del 0 al 549, y `random.nextInt(328)` del 0 al 327.
+- `setLeftAnchor` y `setTopAnchor` ponen el topo a esas distancias.
+- **¿Por qué 550 y 328?** El campo donde se mueve el topo mide **600 × 354** (la barra de arriba se come el resto de los 400) y el topo mide **49 × 26**. Si al ancho le quitamos lo que mide el topo, 600 − 49 ≈ 550, y al alto, 354 − 26 = 328. Así el topo nunca se sale ni se corta.
+- **¿Por qué `double`?** Las anclas piden un número con decimales. `nextInt` da un entero, pero al guardarlo en un `double` Java lo convierte solo.
+
 ### 2. Calculadora
 - `GridPane` con *Número 1* y *Número 2* (`TextField`), los botones `+ - * /` en una fila (`HBox`) y la etiqueta **Resultado:** con el número al lado.
 - Botón **Volver**.
