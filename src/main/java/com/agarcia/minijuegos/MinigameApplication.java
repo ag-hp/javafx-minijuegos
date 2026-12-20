@@ -59,11 +59,11 @@ public class MinigameApplication extends Application {
 
         menuButtons.setMaxWidth(340); // Con 340 de ancho solo caben 2 botones por fila
         menuButtons.setAlignment(Pos.CENTER);
-        menuButtons.setHgap(10); // Hueco entre columnas
-        menuButtons.setVgap(10); // Hueco entre filas
+        menuButtons.setHgap(10); // Espacio entre bloques
+        menuButtons.setVgap(10); // Espacio entre bloques
 
         menuRoot.setAlignment(Pos.CENTER); // Todo al centro
-        menuRoot.setSpacing(10);           // Hueco entre el título y los botones
+        menuRoot.setSpacing(10);           // Espacio entre bloques
 
         Scene scene1 = new Scene(menuRoot, 600, 400); // Escena del menú
 
@@ -86,7 +86,7 @@ public class MinigameApplication extends Application {
         );
 
         topBar.setAlignment(Pos.CENTER);
-        topBar.setSpacing(10); // Hueco entre el texto y los botones
+        topBar.setSpacing(10); // Espacio entre bloques
 
         field.getChildren().add(btnClick); // Meto el topo en el campo
 
