@@ -154,7 +154,7 @@ public class MinigameApplication extends Application {
         HBox topBar = new HBox();
         AnchorPane field = new AnchorPane();
 
-        Label lblClicks = new Label("Has pillado 0 topos"); // Aquí se cuentan los topos
+        Label lblClicks = new Label("Has pillado 0 topos");
 
         Button btnReset1 = new Button("Reiniciar");
         Button btnBack1 = new Button("Volver");
