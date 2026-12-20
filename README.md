@@ -102,6 +102,9 @@ public class MinigameApplication extends Application {
     int score = 0;
     int correctOption = 2; // La respuesta buena: 1 = A, 2 = B, 3 = C
 
+    private int n1; // Los dos números de la calculadora
+    private int n2;
+
     // El stage es la ventana
     @Override
     public void start(Stage stage) {
@@ -236,31 +239,31 @@ public class MinigameApplication extends Application {
 
         // Botón de sumar
         btnAdd.setOnAction(e -> {
-            int number1 = Integer.parseInt(txtNumber1.getText()); // Paso el texto de la caja a número
-            int number2 = Integer.parseInt(txtNumber2.getText());
-            lblTotal.setText("" + (number1 + number2));
+            n1 = Integer.parseInt(txtNumber1.getText()); // Paso el texto de la caja a número
+            n2 = Integer.parseInt(txtNumber2.getText());
+            lblTotal.setText("" + (n1 + n2));
         });
 
         btnSubtract.setOnAction(e -> {
-            int number1 = Integer.parseInt(txtNumber1.getText());
-            int number2 = Integer.parseInt(txtNumber2.getText());
-            lblTotal.setText("" + (number1 - number2));
+            n1 = Integer.parseInt(txtNumber1.getText());
+            n2 = Integer.parseInt(txtNumber2.getText());
+            lblTotal.setText("" + (n1 - n2));
         });
 
         btnMultiply.setOnAction(e -> {
-            int number1 = Integer.parseInt(txtNumber1.getText());
-            int number2 = Integer.parseInt(txtNumber2.getText());
-            lblTotal.setText("" + (number1 * number2));
+            n1 = Integer.parseInt(txtNumber1.getText());
+            n2 = Integer.parseInt(txtNumber2.getText());
+            lblTotal.setText("" + (n1 * n2));
         });
 
         btnDivide.setOnAction(e -> {
-            int number1 = Integer.parseInt(txtNumber1.getText());
-            int number2 = Integer.parseInt(txtNumber2.getText());
+            n1 = Integer.parseInt(txtNumber1.getText());
+            n2 = Integer.parseInt(txtNumber2.getText());
             // Si el segundo número es 0 no se puede dividir
-            if (number2 == 0) {
+            if (n2 == 0) {
                 lblTotal.setText("¿Entre 0? Eso no se puede, listillo");
             } else {
-                lblTotal.setText("" + (number1 / number2)); // Si no es 0, divido normal
+                lblTotal.setText("" + (n1 / n2)); // Si no es 0, divido normal
             }
         });
 
