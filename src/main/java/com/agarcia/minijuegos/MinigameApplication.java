@@ -300,7 +300,6 @@ public class MinigameApplication extends Application {
         root5.setSpacing(10);
         root5.setPadding(new Insets(20));
 
-        // Botón A (el B y el C funcionan igual)
         btnA.setOnAction(e -> {
             if (correctOption == 1) {
                 score++; // Incrementa aciertos
