@@ -102,10 +102,10 @@ public class MinigameApplication extends Application {
     int score = 0;
     int correctOption = 2; // La respuesta buena: 1 = A, 2 = B, 3 = C
 
-    private int n1; // Los dos números de la calculadora
+    private int n1; // Números calculadora
     private int n2;
 
-    private int pc; // Lo que saca Antonio
+    private int pc; // Antonio (piedra, papel o tijera)
 
     // El stage es la ventana
     @Override
