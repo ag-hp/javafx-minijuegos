@@ -134,7 +134,7 @@ public class MinigameApplication extends Application {
                 menuButtons
         );
 
-        btnGame1.setMaxWidth(Double.MAX_VALUE); // Así los botones ocupan toda su celda y salen iguales
+        btnGame1.setMaxWidth(Double.MAX_VALUE); // Botones iguales
         btnGame2.setMaxWidth(Double.MAX_VALUE);
         btnGame3.setMaxWidth(Double.MAX_VALUE);
         btnGame4.setMaxWidth(Double.MAX_VALUE);
