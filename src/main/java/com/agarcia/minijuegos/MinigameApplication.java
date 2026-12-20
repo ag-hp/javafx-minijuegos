@@ -18,15 +18,16 @@ import javafx.stage.Stage;
 import java.util.Random;
 
 public class MinigameApplication extends Application {
-    Random random = new Random(); // Números al azar (topo y Antonio)
+    Random random = new Random(); // Lo uso para el topo y para Antonio
 
     int clicks = 0;
-    int question = 1; // Pregunta actual del quiz
+    int question = 1; // En qué pregunta va el quiz
     int score = 0;
-    int correctOption = 2; // Respuesta correcta (1 = A, 2 = B, 3 = C)
+    int correctOption = 2; // La respuesta buena: 1 = A, 2 = B, 3 = C
 
+    // El stage es la ventana
     @Override
-    public void start(Stage stage) { // Stage
+    public void start(Stage stage) {
 
         // PÁGINA 1 (scene1): MENÚ
         VBox menuRoot = new VBox();
@@ -51,18 +52,18 @@ public class MinigameApplication extends Application {
                 menuButtons
         );
 
-        btnGame1.setMaxWidth(Double.MAX_VALUE); // Se estira para llenar su celda
+        btnGame1.setMaxWidth(Double.MAX_VALUE); // Así los botones ocupan toda su celda y salen iguales
         btnGame2.setMaxWidth(Double.MAX_VALUE);
         btnGame3.setMaxWidth(Double.MAX_VALUE);
         btnGame4.setMaxWidth(Double.MAX_VALUE);
 
-        menuButtons.setMaxWidth(340);         // Máximo 340 de ancho: 2 botones por fila
+        menuButtons.setMaxWidth(340); // Con 340 de ancho solo caben 2 botones por fila
         menuButtons.setAlignment(Pos.CENTER);
-        menuButtons.setHgap(10);              // Separación entre columnas
-        menuButtons.setVgap(10);              // Separación entre filas
+        menuButtons.setHgap(10); // Hueco entre columnas
+        menuButtons.setVgap(10); // Hueco entre filas
 
-        menuRoot.setAlignment(Pos.CENTER); // Menú centrado
-        menuRoot.setSpacing(10);           // Separación entre título y botones
+        menuRoot.setAlignment(Pos.CENTER); // Todo al centro
+        menuRoot.setSpacing(10);           // Hueco entre el título y los botones
 
         Scene scene1 = new Scene(menuRoot, 600, 400); // Escena del menú
 
@@ -72,7 +73,7 @@ public class MinigameApplication extends Application {
         HBox topBar = new HBox();
         AnchorPane field = new AnchorPane();
 
-        Label lblClicks = new Label("Has pillado 0 topos"); // Marcador
+        Label lblClicks = new Label("Has pillado 0 topos"); // Aquí se cuentan los topos
 
         Button btnReset1 = new Button("Reiniciar");
         Button btnBack1 = new Button("Volver");
@@ -85,33 +86,34 @@ public class MinigameApplication extends Application {
         );
 
         topBar.setAlignment(Pos.CENTER);
-        topBar.setSpacing(10); // Separación entre elementos
+        topBar.setSpacing(10); // Hueco entre el texto y los botones
 
-        field.getChildren().add(btnClick); // El topo va dentro del campo
+        field.getChildren().add(btnClick); // Meto el topo en el campo
 
-        // 9 agujeros: 3 columnas x 3 filas
-        AnchorPane.setLeftAnchor(btnClick, 270.0); // Empieza a 270 de la izquierda
-        AnchorPane.setTopAnchor(btnClick, 140.0);  // y a 140 de arriba
+        // Hay 9 agujeros: 3 columnas y 3 filas
+        AnchorPane.setLeftAnchor(btnClick, 270.0); // El topo empieza en el agujero del medio
+        AnchorPane.setTopAnchor(btnClick, 140.0);
 
         clicksRoot.setTop(topBar);
         clicksRoot.setCenter(field);
 
-        BorderPane.setMargin(topBar, new Insets(10)); // Margen alrededor de la barra
+        BorderPane.setMargin(topBar, new Insets(10)); // Un poco de margen alrededor de la barra
 
         btnClick.setOnAction(e -> {
             clicks++;
-            lblClicks.setText("Has pillado " + clicks + " topos"); // Actualiza el marcador
+            lblClicks.setText("Has pillado " + clicks + " topos"); // Actualizo el marcador
 
             AnchorPane.setLeftAnchor(btnClick, 100.0 + random.nextInt(3) * 170);
             AnchorPane.setTopAnchor(btnClick, 40.0 + random.nextInt(3) * 100);
         });
 
-        btnReset1.setOnAction(e -> { // Al pulsar Reiniciar
-            clicks = 0;              // Contador a 0
+        // Al reiniciar, el contador vuelve a 0
+        btnReset1.setOnAction(e -> {
+            clicks = 0;
             lblClicks.setText("Has pillado 0 topos");
         });
 
-        // Avisa por consola cuando cambia el ancho de la ventana
+        // Saca por consola el ancho de la ventana cuando lo cambias
         stage.widthProperty().addListener((obs, oldW, newW) -> {
             System.out.println("Nueva anchura: " + newW);
         });
@@ -124,7 +126,7 @@ public class MinigameApplication extends Application {
         Label lblNumber1 = new Label("Número 1:");
         Label lblNumber2 = new Label("Número 2:");
         Label lblResult = new Label("Resultado:");
-        Label lblTotal = new Label(""); // Aquí sale el resultado. Empieza vacío
+        Label lblTotal = new Label(""); // Aquí sale el resultado, empieza vacío
 
         TextField txtNumber1 = new TextField();
         TextField txtNumber2 = new TextField();
@@ -135,7 +137,7 @@ public class MinigameApplication extends Application {
         Button btnDivide = new Button("/");
         Button btnBack2 = new Button("Volver");
 
-        // Columnas y filas empiezan en 0
+        // Las columnas y las filas empiezan en 0
         calcRoot.add(lblNumber1, 0, 0); // Columna 0, fila 0
         calcRoot.add(txtNumber1, 1, 0); // Columna 1, fila 0
 
@@ -148,7 +150,7 @@ public class MinigameApplication extends Application {
         calcRoot.add(btnDivide, 1, 3);
 
         calcRoot.add(lblResult, 0, 4);
-        calcRoot.add(lblTotal, 1, 4); // Al lado de "Resultado:"
+        calcRoot.add(lblTotal, 1, 4); // Va al lado de "Resultado:"
 
         calcRoot.add(btnBack2, 0, 5, 2, 1);
 
@@ -156,8 +158,9 @@ public class MinigameApplication extends Application {
         calcRoot.setHgap(10);
         calcRoot.setVgap(10);
 
-        btnAdd.setOnAction(e -> { // Al pulsar +
-            int number1 = Integer.parseInt(txtNumber1.getText()); // Pasa el texto a número
+        // Botón de sumar
+        btnAdd.setOnAction(e -> {
+            int number1 = Integer.parseInt(txtNumber1.getText()); // Paso el texto de la caja a número
             int number2 = Integer.parseInt(txtNumber2.getText());
             lblTotal.setText("" + (number1 + number2));
         });
@@ -177,10 +180,11 @@ public class MinigameApplication extends Application {
         btnDivide.setOnAction(e -> {
             int number1 = Integer.parseInt(txtNumber1.getText());
             int number2 = Integer.parseInt(txtNumber2.getText());
-            if (number2 == 0) { // Si el segundo es 0...
-                lblTotal.setText("¿Entre 0? Eso no se puede, listillo"); // no se puede dividir
-            } else { // Si no...
-                lblTotal.setText("" + (number1 / number2)); // divide
+            // Si el segundo número es 0 no se puede dividir
+            if (number2 == 0) {
+                lblTotal.setText("¿Entre 0? Eso no se puede, listillo");
+            } else {
+                lblTotal.setText("" + (number1 / number2)); // Si no es 0, divido normal
             }
         });
 
@@ -218,15 +222,15 @@ public class MinigameApplication extends Application {
         rpsRoot.setAlignment(Pos.CENTER);
         rpsRoot.setSpacing(10);
 
-        // Antonio: 0 = piedra, 1 = papel, 2 = tijera
-
-        btnRock.setOnAction(e -> {      // Tú sacas piedra
-            int pc = random.nextInt(3); // Antonio saca del 0 al 2
-            if (pc == 0) {              // Piedra
+        // Lo que saca Antonio: 0 = piedra, 1 = papel, 2 = tijera
+        // Cuando eliges piedra
+        btnRock.setOnAction(e -> {
+            int pc = random.nextInt(3); // Antonio saca un número del 0 al 2
+            if (pc == 0) {
                 lblRpsResult.setText("Antonio sacó piedra. Has empatado");
-            } else if (pc == 1) {       // Papel
+            } else if (pc == 1) {
                 lblRpsResult.setText("Antonio sacó papel. Pierdes por tonto");
-            } else {                    // Tijera
+            } else {
                 lblRpsResult.setText("Antonio sacó tijera. Ganaste porque hiciste trampa");
             }
         });
@@ -253,15 +257,15 @@ public class MinigameApplication extends Application {
             }
         });
 
-        Scene scene4 = new Scene(rpsRoot, 600, 400); // Escena de piedra, papel...
+        Scene scene4 = new Scene(rpsRoot, 600, 400); // Escena de piedra, papel o tijera
 
 
         // PÁGINA 5 (scene5): QUIZ
         VBox quizRoot = new VBox();
         HBox quizButtons = new HBox();
 
-        Label lblQuestion = new Label("1. ¿Qué método inicia la aplicación JavaFX?"); // La pregunta
-        Label lblAnswer = new Label(""); // Si has acertado. Empieza vacío
+        Label lblQuestion = new Label("1. ¿Qué método inicia la aplicación JavaFX?"); // Empieza con la pregunta 1
+        Label lblAnswer = new Label(""); // Aquí sale si aciertas, empieza vacío
 
         Button btnA = new Button("A) start()");
         Button btnB = new Button("B) launch()");
@@ -271,7 +275,7 @@ public class MinigameApplication extends Application {
         Button btnReset4 = new Button("Reiniciar");
         Button btnBack4 = new Button("Volver");
 
-        // Los 3 botones en la fila
+        // Los 3 botones de abajo en fila
         quizButtons.getChildren().addAll(
                 btnNext,
                 btnReset4,
@@ -294,14 +298,15 @@ public class MinigameApplication extends Application {
         quizRoot.setSpacing(10);
         quizRoot.setPadding(new Insets(20));
 
-        btnA.setOnAction(e -> {       // Al pulsar la A
-            if (correctOption == 1) { // Si la buena es la A
-                score++;              // Suma un acierto
+        // Botón A (el B y el C funcionan igual)
+        btnA.setOnAction(e -> {
+            if (correctOption == 1) {
+                score++; // Un acierto más
                 lblAnswer.setText("¡Ole los caracoles!");
-            } else {                  // Si no, has fallado
+            } else {
                 lblAnswer.setText("¡FATAL! Otra vez será");
             }
-            correctOption = 0;        // 0 = ya respondida, no suma más
+            correctOption = 0; // Lo pongo a 0 para que no puntúe otra vez
         });
 
         btnB.setOnAction(e -> {
@@ -325,15 +330,15 @@ public class MinigameApplication extends Application {
         });
 
         btnNext.setOnAction(e -> {
-            question++;            // Siguiente pregunta
-            lblAnswer.setText(""); // Borra el mensaje
+            question++;            // Paso a la siguiente pregunta
+            lblAnswer.setText(""); // Quito el mensaje de antes
 
-            if (question == 2) { // Pregunta 2
-                lblQuestion.setText("2. ¿Qué componente representa la ventana?"); // Cambia la pregunta
-                btnA.setText("A) Scene"); // Cambia las respuestas
+            if (question == 2) {
+                lblQuestion.setText("2. ¿Qué componente representa la ventana?"); // Cambio la pregunta
+                btnA.setText("A) Scene"); // y las respuestas
                 btnB.setText("B) Stage");
                 btnC.setText("C) Node");
-                correctOption = 2; // La buena es la B
+                correctOption = 2; // Ahora la buena es la B
             } else if (question == 3) {
                 lblQuestion.setText("3. ¿Qué layout coloca nodos en filas y columnas?");
                 btnA.setText("A) GridPane");
@@ -352,28 +357,28 @@ public class MinigameApplication extends Application {
                 btnB.setText("B) show()");
                 btnC.setText("C) addAll()");
                 correctOption = 1;
-            } else { // Después de la 5, se acaba
-                lblQuestion.setText("Se acabó. Has acertado " + score + " de 5"); // Muestra los aciertos
-                correctOption = 0; // Ya no suma puntos
+            } else {
+                lblQuestion.setText("Se acabó. Has acertado " + score + " de 5"); // Si ya pasó la 5, se acaba y salen los aciertos
+                correctOption = 0; // Ya no suma más puntos
             }
         });
 
-        btnReset4.setOnAction(e -> { // Reiniciar: todo como al principio
-            question = 1;      // Pregunta 1
+        // Reiniciar deja todo como al principio
+        btnReset4.setOnAction(e -> {
+            question = 1;      // Primera pregunta
             score = 0;         // Aciertos a 0
             correctOption = 2; // En la 1 la buena es la B
-            lblQuestion.setText("1. ¿Qué método inicia la aplicación JavaFX?"); // Pregunta 1 otra vez
-            btnA.setText("A) start()"); // Y sus respuestas
+            lblQuestion.setText("1. ¿Qué método inicia la aplicación JavaFX?"); // Vuelvo a poner la pregunta 1
+            btnA.setText("A) start()"); // y sus respuestas
             btnB.setText("B) launch()");
             btnC.setText("C) init()");
-            lblAnswer.setText(""); // Borra el mensaje
+            lblAnswer.setText(""); // Borro el mensaje
         });
 
         Scene scene5 = new Scene(quizRoot, 600, 400); // Escena del quiz
 
 
         // Cambiar de escena
-
         btnGame1.setOnAction(e -> stage.setScene(scene2));
         btnGame2.setOnAction(e -> stage.setScene(scene3));
         btnGame3.setOnAction(e -> stage.setScene(scene4));
