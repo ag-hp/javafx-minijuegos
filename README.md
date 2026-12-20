@@ -167,12 +167,6 @@ public class MinigameApplication extends Application {
 
         field.getChildren().add(btnClick); // Meto el topo en el campo
 
-        // El topo empieza en el centro
-        double startX = 270;
-        double startY = 140;
-        AnchorPane.setLeftAnchor(btnClick, startX);
-        AnchorPane.setTopAnchor(btnClick, startY);
-
         clicksRoot.setTop(topBar);
         clicksRoot.setCenter(field);
 
