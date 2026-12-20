@@ -361,7 +361,7 @@ public class MinigameApplication extends Application {
                 correctOption = 1;
             } else {
                 lblQuestion.setText("Se acabó. Has acertado " + score + " de 5"); // Si ya pasó la 5, se acaba y salen los aciertos
-                correctOption = 0; // Ya no suma más puntos
+                correctOption = 0; // No suma más puntos
             }
         });
 
