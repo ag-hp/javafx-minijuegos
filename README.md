@@ -102,7 +102,7 @@ public class MinigameApplication extends Application {
     int score = 0;
     int correctOption = 2; // La respuesta buena: 1 = A, 2 = B, 3 = C
 
-    private int n1; // Números calculadora
+    private int n1; // Nums calculadora
     private int n2;
 
     private int pc; // Antonio (piedra, papel o tijera)
