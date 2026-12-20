@@ -167,8 +167,7 @@ public class MinigameApplication extends Application {
 
         field.getChildren().add(btnClick); // Meto el topo en el campo
 
-        // Hay 9 agujeros: 3 columnas y 3 filas
-        AnchorPane.setLeftAnchor(btnClick, 270.0); // El topo empieza en el agujero del medio
+        AnchorPane.setLeftAnchor(btnClick, 270.0); // El topo empieza en el centro
         AnchorPane.setTopAnchor(btnClick, 140.0);
 
         clicksRoot.setTop(topBar);
@@ -180,8 +179,10 @@ public class MinigameApplication extends Application {
             clicks++;
             lblClicks.setText("Has pillado " + clicks + " topos"); // Actualizo el marcador
 
-            AnchorPane.setLeftAnchor(btnClick, 100.0 + random.nextInt(3) * 170);
-            AnchorPane.setTopAnchor(btnClick, 40.0 + random.nextInt(3) * 100);
+            double x = random.nextInt(500); // Sitio al azar de izquierda a derecha
+            double y = random.nextInt(300); // y de arriba abajo
+            AnchorPane.setLeftAnchor(btnClick, x);
+            AnchorPane.setTopAnchor(btnClick, y);
         });
 
         // Al reiniciar, el contador vuelve a 0
