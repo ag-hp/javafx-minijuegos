@@ -297,9 +297,9 @@ public class MinigameApplication extends Application {
         btnA.setOnAction(e -> {       // Al pulsar la A
             if (correctOption == 1) { // Si la buena es la A
                 score++;              // Suma un acierto
-                lblAnswer.setText("Ole ole y ole los caracoles!!");
+                lblAnswer.setText("¡Ole los caracoles!");
             } else {                  // Si no, has fallado
-                lblAnswer.setText("Mal no, FATAL, pero vuelve a intentarlo");
+                lblAnswer.setText("¡FATAL! Otra vez será");
             }
             correctOption = 0;        // 0 = ya respondida, no suma más
         });
@@ -307,9 +307,9 @@ public class MinigameApplication extends Application {
         btnB.setOnAction(e -> {
             if (correctOption == 2) {
                 score++;
-                lblAnswer.setText("Ole ole y ole los caracoles!!");
+                lblAnswer.setText("¡Ole los caracoles!");
             } else {
-                lblAnswer.setText("Mal no, FATAL, pero vuelve a intentarlo");
+                lblAnswer.setText("¡FATAL! Otra vez será");
             }
             correctOption = 0;
         });
@@ -317,9 +317,9 @@ public class MinigameApplication extends Application {
         btnC.setOnAction(e -> {
             if (correctOption == 3) {
                 score++;
-                lblAnswer.setText("Ole ole y ole los caracoles!!");
+                lblAnswer.setText("¡Ole los caracoles!");
             } else {
-                lblAnswer.setText("Mal no, FATAL, pero vuelve a intentarlo");
+                lblAnswer.setText("¡FATAL! Otra vez será");
             }
             correctOption = 0;
         });
