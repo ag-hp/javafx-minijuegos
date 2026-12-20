@@ -68,7 +68,7 @@ public class MinigameApplication extends Application {
         menuButtons.setVgap(10); // Espacio entre bloques
 
         root.setAlignment(Pos.CENTER); // Todo al centro
-        root.setSpacing(10);           // Espacio entre bloques
+        root.setSpacing(10); // Espacio entre bloques
 
         Scene scene1 = new Scene(root, 600, 400); // Scene menú
 
@@ -332,7 +332,7 @@ public class MinigameApplication extends Application {
         });
 
         btnNext.setOnAction(e -> {
-            question++;            // Paso a la siguiente pregunta
+            question++; // Paso a la siguiente pregunta
             lblAnswer.setText(""); // Quito el mensaje de antes
 
             if (question == 2) {
