@@ -414,7 +414,7 @@ public class MinigameApplication extends Application {
 
             if (question == 2) {
                 lblQuestion.setText("2. ¿Qué componente representa la ventana?"); // Cambio la pregunta
-                btnA.setText("A) Scene"); // y las respuestas
+                btnA.setText("A) Scene");
                 btnB.setText("B) Stage");
                 btnC.setText("C) Node");
                 correctOption = 2; // Correcta la B
