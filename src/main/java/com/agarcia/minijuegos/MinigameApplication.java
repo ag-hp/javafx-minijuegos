@@ -35,7 +35,7 @@ public class MinigameApplication extends Application {
     public void start(Stage stage) {
 
         // PÁGINA 1 (scene1): MENÚ
-        VBox menuRoot = new VBox();
+        VBox root = new VBox();
         TilePane menuButtons = new TilePane();
 
         Label lblTitle = new Label("MINIJUEGOS");
@@ -52,7 +52,7 @@ public class MinigameApplication extends Application {
                 btnGame4
         );
 
-        menuRoot.getChildren().addAll(
+        root.getChildren().addAll(
                 lblTitle,
                 menuButtons
         );
@@ -67,10 +67,10 @@ public class MinigameApplication extends Application {
         menuButtons.setHgap(10); // Espacio entre bloques
         menuButtons.setVgap(10); // Espacio entre bloques
 
-        menuRoot.setAlignment(Pos.CENTER); // Todo al centro
-        menuRoot.setSpacing(10);           // Espacio entre bloques
+        root.setAlignment(Pos.CENTER); // Todo al centro
+        root.setSpacing(10);           // Espacio entre bloques
 
-        Scene scene1 = new Scene(menuRoot, 600, 400); // Escena del menú
+        Scene scene1 = new Scene(root, 600, 400); // Escena del menú
 
         // PÁGINA 2 (scene2): PILLA AL TOPO
         BorderPane clicksRoot = new BorderPane();
