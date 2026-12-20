@@ -101,14 +101,14 @@ public class MinigameApplication extends Application {
         BorderPane.setMargin(topBar, new Insets(10));
 
         btnClick.setOnAction(e -> {
-            clicks++;
-            lblClicks.setText("Has pillado " + clicks + " topos"); // Actualizo el marcador
+            clicks++; // Un topo más
+            lblClicks.setText("Has pillado " + clicks + " topos");
 
-            // El topo salta a un sitio al azar
-            double moleX = random.nextInt(550); // Posición a lo ancho
-            double moleY = random.nextInt(328); // Posición a lo alto
-            AnchorPane.setLeftAnchor(btnClick, moleX);
-            AnchorPane.setTopAnchor(btnClick, moleY);
+            // Muevo el topo a un sitio al azar
+            double left = random.nextInt(550); // Del 0 al 549
+            double top = random.nextInt(328);  // Del 0 al 327
+            AnchorPane.setLeftAnchor(btnClick, left); // Separado del borde izquierdo
+            AnchorPane.setTopAnchor(btnClick, top);   // Separado del borde de arriba
         });
 
         // Al reiniciar, el contador vuelve a 0
