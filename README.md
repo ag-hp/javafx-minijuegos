@@ -143,7 +143,7 @@ public class MinigameApplication extends Application {
         menuButtons.setHgap(10); // Espacio entre columnas
         menuButtons.setVgap(10); // Espacio entre filas
 
-        root.setAlignment(Pos.CENTER); // Todo al centro
+        root.setAlignment(Pos.CENTER);
         root.setSpacing(10); // Espacio entre bloques
 
         Scene scene1 = new Scene(root, 600, 400); // Scene menú
