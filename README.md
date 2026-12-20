@@ -409,8 +409,8 @@ public class MinigameApplication extends Application {
         });
 
         btnNext.setOnAction(e -> {
-            question++; // Paso a la siguiente pregunta
-            lblAnswer.setText(""); // Quito el mensaje de antes
+            question++; // Siguiente pregunta
+            lblAnswer.setText(""); // Quitar mensaje
 
             if (question == 2) {
                 lblQuestion.setText("2. ¿Qué componente representa la ventana?"); // Cambio la pregunta
