@@ -385,7 +385,7 @@ public class MinigameApplication extends Application {
             } else {
                 lblAnswer.setText("¡FATAL! Otra vez será");
             }
-            correctOption = 0; // Lo pongo a 0 para que no puntúe otra vez
+            correctOption = 0; // En 0 para que no puntúe otra vez
         });
 
         btnB.setOnAction(e -> {
