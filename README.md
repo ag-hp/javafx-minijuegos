@@ -57,8 +57,6 @@ Para ejecutarla hay que lanzar `Launcher.java`.
 
 ## Paleta de colores (para más adelante)
 
-En cada muestra, el cuadrado de la **izquierda es el fondo** y el de la **derecha es el color del texto**.
-
 | Muestra | Fondo | Texto | Dónde iría |
 |---|---|---|---|
 | <img src="https://img.shields.io/badge/%20%20%20-%20%20%20-FFFFFF?labelColor=000000&style=flat" alt="negro y blanco"> | `black` Negro | `white` Blanco | Fondo de **todas** las pantallas, con títulos y etiquetas en blanco |
