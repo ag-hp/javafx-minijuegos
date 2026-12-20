@@ -57,8 +57,6 @@ Para ejecutarla hay que lanzar `Launcher.java`.
 
 ## Paleta de colores (para más adelante)
 
-> De momento el código **no tiene colores**: todo se ve con el estilo por defecto de JavaFX. Esta paleta queda apuntada para ponerla cuando lo demos en clase.
-
 En cada muestra, el cuadrado de la **izquierda es el fondo** y el de la **derecha es el color del texto**.
 
 | Muestra | Fondo | Texto | Dónde iría |
