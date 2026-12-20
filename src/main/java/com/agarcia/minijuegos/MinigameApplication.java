@@ -197,7 +197,7 @@ public class MinigameApplication extends Application {
         HBox options = new HBox();
 
         Label lblRpsTitle = new Label("Piedra, papel o tijera");
-        Label lblRpsResult = new Label("Elige, que Antonio está esperando"); // Aquí sale quién gana
+        Label lblRpsResult = new Label("Elige, que Antonio está esperando");
 
         Button btnRock = new Button("Piedra");
         Button btnPaper = new Button("Papel");
