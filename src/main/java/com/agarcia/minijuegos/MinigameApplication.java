@@ -21,12 +21,12 @@ public class MinigameApplication extends Application {
     Random random = new Random(); // Números al azar (topo y Antonio)
 
     int clicks = 0;
-    int question = 1;      // Pregunta actual del quiz
-    int score = 0;         // Aciertos
+    int question = 1; // Pregunta actual del quiz
+    int score = 0;
     int correctOption = 2; // Respuesta correcta (1 = A, 2 = B, 3 = C)
 
     @Override
-    public void start(Stage stage) { // Stage (la ventana)
+    public void start(Stage stage) { // Stage
 
         // PÁGINA 1 (scene1): MENÚ
         VBox menuRoot = new VBox();
@@ -57,7 +57,7 @@ public class MinigameApplication extends Application {
         btnGame4.setMaxWidth(Double.MAX_VALUE);
 
         menuButtons.setMaxWidth(340);         // Máximo 340 de ancho: 2 botones por fila
-        menuButtons.setAlignment(Pos.CENTER); // Botones centrados
+        menuButtons.setAlignment(Pos.CENTER);
         menuButtons.setHgap(10);              // Separación entre columnas
         menuButtons.setVgap(10);              // Separación entre filas
 
@@ -188,8 +188,8 @@ public class MinigameApplication extends Application {
 
 
         // PÁGINA 4 (scene4): PIEDRA, PAPEL, TIJERA, LAGARTO O SPOCK
-        VBox rpsRoot = new VBox(); // Una cosa debajo de otra
-        HBox options = new HBox(); // Fila con los 5 botones
+        VBox rpsRoot = new VBox();
+        HBox options = new HBox();
 
         Label lblRpsTitle = new Label("Piedra, papel, tijera, lagarto o Spock");
         Label lblRpsResult = new Label("Elige, que Antonio está esperando"); // Aquí sale quién gana
@@ -201,7 +201,6 @@ public class MinigameApplication extends Application {
         Button btnSpock = new Button("Spock");
         Button btnBack3 = new Button("Volver");
 
-        // Los 5 botones en la fila
         options.getChildren().addAll(
                 btnRock,
                 btnPaper,
@@ -210,10 +209,9 @@ public class MinigameApplication extends Application {
                 btnSpock
         );
 
-        options.setAlignment(Pos.CENTER); // Fila centrada
-        options.setSpacing(10);           // Separación entre botones
+        options.setAlignment(Pos.CENTER);
+        options.setSpacing(10);
 
-        // Todo en el VBox, de arriba abajo
         rpsRoot.getChildren().addAll(
                 lblRpsTitle,
                 options,
@@ -221,8 +219,8 @@ public class MinigameApplication extends Application {
                 btnBack3
         );
 
-        rpsRoot.setAlignment(Pos.CENTER); // Todo centrado
-        rpsRoot.setSpacing(10);           // Separación entre elementos
+        rpsRoot.setAlignment(Pos.CENTER);
+        rpsRoot.setSpacing(10);
 
         // Antonio: 0 = piedra, 1 = papel, 2 = tijera, 3 = lagarto, 4 = Spock
 
@@ -305,13 +303,13 @@ public class MinigameApplication extends Application {
 
 
         // PÁGINA 5 (scene5): QUIZ
-        VBox quizRoot = new VBox();    // Una cosa debajo de otra
-        HBox quizButtons = new HBox(); // Fila con Siguiente, Reiniciar y Volver
+        VBox quizRoot = new VBox();
+        HBox quizButtons = new HBox();
 
         Label lblQuestion = new Label("1. ¿Qué método inicia la aplicación JavaFX?"); // La pregunta
         Label lblAnswer = new Label(""); // Si has acertado. Empieza vacío
 
-        Button btnA = new Button("A) start()"); // Las respuestas son botones
+        Button btnA = new Button("A) start()");
         Button btnB = new Button("B) launch()");
         Button btnC = new Button("C) init()");
 
@@ -326,10 +324,9 @@ public class MinigameApplication extends Application {
                 btnBack4
         );
 
-        quizButtons.setAlignment(Pos.CENTER); // Fila centrada
-        quizButtons.setSpacing(10);           // Separación entre botones
+        quizButtons.setAlignment(Pos.CENTER);
+        quizButtons.setSpacing(10);
 
-        // Todo en el VBox, de arriba abajo
         quizRoot.getChildren().addAll(
                 lblQuestion,
                 btnA,
@@ -339,9 +336,9 @@ public class MinigameApplication extends Application {
                 quizButtons
         );
 
-        quizRoot.setAlignment(Pos.CENTER);   // Todo centrado
-        quizRoot.setSpacing(10);             // Separación entre elementos
-        quizRoot.setPadding(new Insets(20)); // Margen interior de 20
+        quizRoot.setAlignment(Pos.CENTER);
+        quizRoot.setSpacing(10);
+        quizRoot.setPadding(new Insets(20));
 
         btnA.setOnAction(e -> {       // Al pulsar la A
             if (correctOption == 1) { // Si la buena es la A
