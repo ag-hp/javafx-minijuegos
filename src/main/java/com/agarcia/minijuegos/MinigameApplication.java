@@ -266,7 +266,7 @@ public class MinigameApplication extends Application {
         HBox quizButtons = new HBox();
 
         Label lblQuestion = new Label("1. ¿Qué método inicia la aplicación JavaFX?"); // Empieza con la pregunta 1
-        Label lblAnswer = new Label(""); // Empieza vacío
+        Label lblAnswer = new Label("");
 
         Button btnA = new Button("A) start()");
         Button btnB = new Button("B) launch()");
