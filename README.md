@@ -57,18 +57,16 @@ Para ejecutarla hay que lanzar `Launcher.java`.
 
 ## Paleta de colores (para más adelante)
 
-En cada muestra, el cuadrado de la **izquierda es el fondo** y el de la **derecha es el color del texto**.
-
-| Muestra | Fondo | Texto | Dónde iría |
-|---|---|---|---|
-| <img src="colores/negro-blanco.svg" alt="negro y blanco" height="18"> | `black` Negro | `white` Blanco | Fondo de **todas** las pantallas, con títulos y etiquetas en blanco |
-| <img src="colores/verde.svg" alt="verde" height="18"> | `#4CAF50` Verde | `#1B5E20` Verde oscuro | Botón *Pilla al topo* y botón *Topo* |
-| <img src="colores/azul.svg" alt="azul" height="18"> | `#2196F3` Azul | `#0D47A1` Azul marino | Botón *Calculadora* y botones `+ - * /` |
-| <img src="colores/amarillo.svg" alt="amarillo" height="18"> | `#FFCA28` Amarillo ámbar | `#8D6E00` Mostaza oscuro | Botón *Piedra, papel o tijera* y los 3 botones para elegir |
-| <img src="colores/rosa.svg" alt="rosa" height="18"> | `#F06292` Rosa | `#880E4F` Granate | Botón *Quiz* y respuestas A / B / C |
-| <img src="colores/verde-blanco.svg" alt="verde y blanco" height="18"> | `#4CAF50` Verde | `white` Blanco | Botón *Siguiente* |
-| <img src="colores/gris-blanco.svg" alt="gris azulado y blanco" height="18"> | `#607D8B` Gris azulado | `white` Blanco | Botones *Reiniciar* |
-| <img src="colores/rojo-blanco.svg" alt="rojo y blanco" height="18"> | `#f44336` Rojo | `white` Blanco | Todos los botones *Volver* |
+| Fondo | Texto | Dónde iría |
+|---|---|---|
+| <img src="https://img.shields.io/badge/%23000000-000000?style=flat" alt="#000000"> Negro | <img src="https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat" alt="#FFFFFF"> Blanco | Fondo de **todas** las pantallas, con títulos y etiquetas en blanco |
+| <img src="https://img.shields.io/badge/%234CAF50-4CAF50?style=flat" alt="#4CAF50"> Verde | <img src="https://img.shields.io/badge/%231B5E20-1B5E20?style=flat" alt="#1B5E20"> Verde oscuro | Botón *Pilla al topo* y botón *Topo* |
+| <img src="https://img.shields.io/badge/%232196F3-2196F3?style=flat" alt="#2196F3"> Azul | <img src="https://img.shields.io/badge/%230D47A1-0D47A1?style=flat" alt="#0D47A1"> Azul marino | Botón *Calculadora* y botones `+ - * /` |
+| <img src="https://img.shields.io/badge/%23FFCA28-FFCA28?style=flat" alt="#FFCA28"> Amarillo ámbar | <img src="https://img.shields.io/badge/%238D6E00-8D6E00?style=flat" alt="#8D6E00"> Mostaza oscuro | Botón *Piedra, papel o tijera* y los 3 botones para elegir |
+| <img src="https://img.shields.io/badge/%23F06292-F06292?style=flat" alt="#F06292"> Rosa | <img src="https://img.shields.io/badge/%23880E4F-880E4F?style=flat" alt="#880E4F"> Granate | Botón *Quiz* y respuestas A / B / C |
+| <img src="https://img.shields.io/badge/%234CAF50-4CAF50?style=flat" alt="#4CAF50"> Verde | <img src="https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat" alt="#FFFFFF"> Blanco | Botón *Siguiente* |
+| <img src="https://img.shields.io/badge/%23607D8B-607D8B?style=flat" alt="#607D8B"> Gris azulado | <img src="https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat" alt="#FFFFFF"> Blanco | Botones *Reiniciar* |
+| <img src="https://img.shields.io/badge/%23F44336-F44336?style=flat" alt="#F44336"> Rojo | <img src="https://img.shields.io/badge/%23FFFFFF-FFFFFF?style=flat" alt="#FFFFFF"> Blanco | Todos los botones *Volver* |
 
 ---
 
