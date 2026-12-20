@@ -36,7 +36,7 @@ public class MinigameApplication extends Application {
 
         Button btnGame1 = new Button("Pilla al topo");
         Button btnGame2 = new Button("Calculadora");
-        Button btnGame3 = new Button("Piedra, papel o Spock");
+        Button btnGame3 = new Button("Piedra, papel o tijera");
         Button btnGame4 = new Button("Quiz");
 
         menuButtons.getChildren().addAll(
@@ -187,26 +187,22 @@ public class MinigameApplication extends Application {
         Scene scene3 = new Scene(calcRoot, 600, 400); // Escena de la calculadora
 
 
-        // PÁGINA 4 (scene4): PIEDRA, PAPEL, TIJERA, LAGARTO O SPOCK
+        // PÁGINA 4 (scene4): PIEDRA, PAPEL O TIJERA
         VBox rpsRoot = new VBox();
         HBox options = new HBox();
 
-        Label lblRpsTitle = new Label("Piedra, papel, tijera, lagarto o Spock");
+        Label lblRpsTitle = new Label("Piedra, papel o tijera");
         Label lblRpsResult = new Label("Elige, que Antonio está esperando"); // Aquí sale quién gana
 
         Button btnRock = new Button("Piedra");
         Button btnPaper = new Button("Papel");
         Button btnScissors = new Button("Tijera");
-        Button btnLizard = new Button("Lagarto");
-        Button btnSpock = new Button("Spock");
         Button btnBack3 = new Button("Volver");
 
         options.getChildren().addAll(
                 btnRock,
                 btnPaper,
-                btnScissors,
-                btnLizard,
-                btnSpock
+                btnScissors
         );
 
         options.setAlignment(Pos.CENTER);
@@ -222,80 +218,38 @@ public class MinigameApplication extends Application {
         rpsRoot.setAlignment(Pos.CENTER);
         rpsRoot.setSpacing(10);
 
-        // Antonio: 0 = piedra, 1 = papel, 2 = tijera, 3 = lagarto, 4 = Spock
+        // Antonio: 0 = piedra, 1 = papel, 2 = tijera
 
         btnRock.setOnAction(e -> {      // Tú sacas piedra
-            int pc = random.nextInt(5); // Antonio saca del 0 al 4
+            int pc = random.nextInt(3); // Antonio saca del 0 al 2
             if (pc == 0) {              // Piedra
                 lblRpsResult.setText("Antonio sacó piedra. Has empatado");
             } else if (pc == 1) {       // Papel
                 lblRpsResult.setText("Antonio sacó papel. Pierdes por tonto");
-            } else if (pc == 2) {       // Tijera
+            } else {                    // Tijera
                 lblRpsResult.setText("Antonio sacó tijera. Ganaste porque hiciste trampa");
-            } else if (pc == 3) {       // Lagarto
-                lblRpsResult.setText("Antonio sacó lagarto. Ganaste porque hiciste trampa");
-            } else {                    // Spock
-                lblRpsResult.setText("Antonio sacó Spock. Pierdes por tonto");
             }
         });
 
         btnPaper.setOnAction(e -> {
-            int pc = random.nextInt(5);
+            int pc = random.nextInt(3);
             if (pc == 0) {
                 lblRpsResult.setText("Antonio sacó piedra. Ganaste porque hiciste trampa");
             } else if (pc == 1) {
                 lblRpsResult.setText("Antonio sacó papel. Has empatado");
-            } else if (pc == 2) {
-                lblRpsResult.setText("Antonio sacó tijera. Pierdes por tonto");
-            } else if (pc == 3) {
-                lblRpsResult.setText("Antonio sacó lagarto. Pierdes por tonto");
             } else {
-                lblRpsResult.setText("Antonio sacó Spock. Ganaste porque hiciste trampa");
+                lblRpsResult.setText("Antonio sacó tijera. Pierdes por tonto");
             }
         });
 
         btnScissors.setOnAction(e -> {
-            int pc = random.nextInt(5);
+            int pc = random.nextInt(3);
             if (pc == 0) {
                 lblRpsResult.setText("Antonio sacó piedra. Pierdes por tonto");
             } else if (pc == 1) {
                 lblRpsResult.setText("Antonio sacó papel. Ganaste porque hiciste trampa");
-            } else if (pc == 2) {
+            } else {
                 lblRpsResult.setText("Antonio sacó tijera. Has empatado");
-            } else if (pc == 3) {
-                lblRpsResult.setText("Antonio sacó lagarto. Ganaste porque hiciste trampa");
-            } else {
-                lblRpsResult.setText("Antonio sacó Spock. Pierdes por tonto");
-            }
-        });
-
-        btnLizard.setOnAction(e -> {
-            int pc = random.nextInt(5);
-            if (pc == 0) {
-                lblRpsResult.setText("Antonio sacó piedra. Pierdes por tonto");
-            } else if (pc == 1) {
-                lblRpsResult.setText("Antonio sacó papel. Ganaste porque hiciste trampa");
-            } else if (pc == 2) {
-                lblRpsResult.setText("Antonio sacó tijera. Pierdes por tonto");
-            } else if (pc == 3) {
-                lblRpsResult.setText("Antonio sacó lagarto. Has empatado");
-            } else {
-                lblRpsResult.setText("Antonio sacó Spock. Ganaste porque hiciste trampa");
-            }
-        });
-
-        btnSpock.setOnAction(e -> {
-            int pc = random.nextInt(5);
-            if (pc == 0) {
-                lblRpsResult.setText("Antonio sacó piedra. Ganaste porque hiciste trampa");
-            } else if (pc == 1) {
-                lblRpsResult.setText("Antonio sacó papel. Pierdes por tonto");
-            } else if (pc == 2) {
-                lblRpsResult.setText("Antonio sacó tijera. Ganaste porque hiciste trampa");
-            } else if (pc == 3) {
-                lblRpsResult.setText("Antonio sacó lagarto. Pierdes por tonto");
-            } else {
-                lblRpsResult.setText("Antonio sacó Spock. Has empatado");
             }
         });
 
