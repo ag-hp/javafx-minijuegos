@@ -377,7 +377,7 @@ public class MinigameApplication extends Application {
             lblAnswer.setText(""); // Borro el mensaje
         });
 
-        Scene scene5 = new Scene(root5, 600, 400); // Scene quiz
+        Scene scene5 = new Scene(root5, 600, 400);
 
 
         // Cambiar de escena
