@@ -55,7 +55,7 @@ AnchorPane.setTopAnchor(btnClick, y);
 
 <p align="center"><img src="coordenadas.svg" alt="Animación: el topo salta y se ven sus coordenadas x e y"></p>
 
-En la animación el topo va saltando y se ve su **x** (desde la izquierda) y su **y** (desde arriba). El (0, 0) es la esquina de **arriba a la izquierda**, y la **y crece hacia abajo**.
+En la animación se ve detrás la ventana del juego (más clara) y el topo va saltando por el campo, con su **x** (desde la izquierda) y su **y** (desde arriba). El (0, 0) es la esquina de **arriba a la izquierda**, y la **y crece hacia abajo**.
 
 ### 2. Calculadora
 - `GridPane` con *Número 1* y *Número 2* (`TextField`), los botones `+ - * /` en una fila (`HBox`) y la etiqueta **Resultado:** con el número al lado.
