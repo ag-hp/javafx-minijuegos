@@ -354,7 +354,6 @@ public class MinigameApplication extends Application {
         Button btnReset4 = new Button("Reiniciar");
         Button btnBack4 = new Button("Volver");
 
-        // Los 3 botones de abajo en fila
         quizButtons.getChildren().addAll(
                 btnNext,
                 btnReset4,
