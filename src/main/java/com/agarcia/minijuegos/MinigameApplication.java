@@ -105,7 +105,7 @@ public class MinigameApplication extends Application {
             lblClicks.setText("Has pillado " + clicks + " topos");
 
             // Muevo el topo a un sitio al azar
-            AnchorPane.setLeftAnchor(btnClick, random.nextDouble(550));
+            AnchorPane.setLeftAnchor(btnClick, random.nextDouble(550)); // Coge un número al azar del 0 al 550
             AnchorPane.setTopAnchor(btnClick, random.nextDouble(328));
         });
 
