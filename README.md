@@ -170,7 +170,7 @@ public class MinigameApplication extends Application {
         clicksRoot.setTop(topBar);
         clicksRoot.setCenter(field);
 
-        BorderPane.setMargin(topBar, new Insets(10)); // Un poco de margen alrededor de la barra
+        BorderPane.setMargin(topBar, new Insets(10));
 
         btnClick.setOnAction(e -> {
             clicks++;
