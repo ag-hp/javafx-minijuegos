@@ -162,7 +162,7 @@ public class MinigameApplication extends Application {
 
         // Botón de sumar
         btnAdd.setOnAction(e -> {
-            n1 = Integer.parseInt(txtNumber1.getText()); // Paso el texto de la caja a número
+            n1 = Integer.parseInt(txtNumber1.getText()); // Cambia de texto a número
             n2 = Integer.parseInt(txtNumber2.getText());
             lblTotal.setText("" + (n1 + n2));
         });
