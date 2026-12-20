@@ -111,7 +111,7 @@ public class MinigameApplication extends Application {
     @Override
     public void start(Stage stage) {
 
-        // PÁGINA 1 (scene1): MENÚ
+        // SCENE 1: MENÚ
         VBox root = new VBox();
         TilePane menuButtons = new TilePane();
 
@@ -149,7 +149,7 @@ public class MinigameApplication extends Application {
 
         Scene scene1 = new Scene(root, 600, 400); // Escena del menú
 
-        // PÁGINA 2 (scene2): PILLA AL TOPO
+        // SCENE 2: PILLA AL TOPO
         BorderPane root2 = new BorderPane();
 
         HBox topBar = new HBox();
@@ -199,7 +199,7 @@ public class MinigameApplication extends Application {
 
         Scene scene2 = new Scene(root2, 600, 400);
 
-        // PÁGINA 3 (scene3): CALCULADORA
+        // SCENE 3: CALCULADORA
         GridPane root3 = new GridPane();
 
         Label lblNumber1 = new Label("Número 1:");
@@ -270,7 +270,7 @@ public class MinigameApplication extends Application {
         Scene scene3 = new Scene(root3, 600, 400); // Escena de la calculadora
 
 
-        // PÁGINA 4 (scene4): PIEDRA, PAPEL O TIJERA
+        // SCENE 4: PIEDRA, PAPEL O TIJERA
         VBox root4 = new VBox();
         HBox options = new HBox();
 
@@ -339,7 +339,7 @@ public class MinigameApplication extends Application {
         Scene scene4 = new Scene(root4, 600, 400); // Escena de piedra, papel o tijera
 
 
-        // PÁGINA 5 (scene5): QUIZ
+        // SCENE 5: QUIZ
         VBox root5 = new VBox();
         HBox quizButtons = new HBox();
 
