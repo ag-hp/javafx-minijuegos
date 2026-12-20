@@ -380,7 +380,7 @@ public class MinigameApplication extends Application {
         // Botón A (el B y el C funcionan igual)
         btnA.setOnAction(e -> {
             if (correctOption == 1) {
-                score++; // Un acierto más
+                score++; // Incrementa aciertos
                 lblAnswer.setText("¡Ole los caracoles!");
             } else {
                 lblAnswer.setText("¡FATAL! Otra vez será");
