@@ -107,7 +107,6 @@ public class MinigameApplication extends Application {
 
     private int pc; // Antonio (piedra, papel o tijera)
 
-    // El stage es la ventana
     @Override
     public void start(Stage stage) {
 
