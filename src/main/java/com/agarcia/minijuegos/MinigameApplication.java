@@ -23,7 +23,7 @@ public class MinigameApplication extends Application {
     int clicks = 0;
     int question = 1; // En qué pregunta va el quiz
     int score = 0;
-    int correctOption = 2; // La respuesta buena: 1 = A, 2 = B, 3 = C
+    int correctOption = 2; // Empieza en 2 porque en la pregunta 1 la buena es la B (1 = A, 2 = B, 3 = C)
 
     private int n1; // Nums calculadora
     private int n2;
@@ -337,7 +337,7 @@ public class MinigameApplication extends Application {
                 btnA.setText("A) Scene");
                 btnB.setText("B) Stage");
                 btnC.setText("C) Node");
-                correctOption = 2; // Correcta la B
+                correctOption = 2;
             } else if (question == 3) {
                 lblQuestion.setText("3. ¿Qué layout coloca nodos en filas y columnas?");
                 btnA.setText("A) GridPane");
