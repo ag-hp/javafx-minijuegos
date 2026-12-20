@@ -229,7 +229,7 @@ public class MinigameApplication extends Application {
         root3.add(btnDivide, 1, 3);
 
         root3.add(lblResult, 0, 4);
-        root3.add(lblTotal, 1, 4); // Va al lado de "Resultado:"
+        root3.add(lblTotal, 1, 4); // Va al lado del texto Resultado
 
         root3.add(btnBack2, 0, 5, 2, 1);
 
