@@ -23,7 +23,7 @@ public class MinigameApplication extends Application {
     int clicks = 0;
     int question = 1; // En qué pregunta va el quiz
     int score = 0;
-    int correctOption = 2; // Empieza en 2 porque en la pregunta 1 la buena es la B (1 = A, 2 = B, 3 = C)
+    int correctOption = 2; // La 1 es la B (1 = A, 2 = B, 3 = C)
 
     private int n1; // Nums calculadora
     private int n2;
