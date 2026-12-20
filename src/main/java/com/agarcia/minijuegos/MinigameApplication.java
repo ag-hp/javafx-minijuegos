@@ -73,7 +73,7 @@ public class MinigameApplication extends Application {
         Scene scene1 = new Scene(root, 600, 400); // Escena del menú
 
         // PÁGINA 2 (scene2): PILLA AL TOPO
-        BorderPane clicksRoot = new BorderPane();
+        BorderPane root2 = new BorderPane();
 
         HBox topBar = new HBox();
         AnchorPane field = new AnchorPane();
@@ -95,8 +95,8 @@ public class MinigameApplication extends Application {
 
         field.getChildren().add(btnClick); // Meto el topo en el campo
 
-        clicksRoot.setTop(topBar);
-        clicksRoot.setCenter(field);
+        root2.setTop(topBar);
+        root2.setCenter(field);
 
         BorderPane.setMargin(topBar, new Insets(10));
 
@@ -120,10 +120,10 @@ public class MinigameApplication extends Application {
             System.out.println("Nueva anchura: " + newW);
         });
 
-        Scene scene2 = new Scene(clicksRoot, 600, 400);
+        Scene scene2 = new Scene(root2, 600, 400);
 
         // PÁGINA 3 (scene3): CALCULADORA
-        GridPane calcRoot = new GridPane();
+        GridPane root3 = new GridPane();
 
         Label lblNumber1 = new Label("Número 1:");
         Label lblNumber2 = new Label("Número 2:");
@@ -140,25 +140,25 @@ public class MinigameApplication extends Application {
         Button btnBack2 = new Button("Volver");
 
         // Las columnas y las filas empiezan en 0
-        calcRoot.add(lblNumber1, 0, 0); // Columna 0, fila 0
-        calcRoot.add(txtNumber1, 1, 0); // Columna 1, fila 0
+        root3.add(lblNumber1, 0, 0); // Columna 0, fila 0
+        root3.add(txtNumber1, 1, 0); // Columna 1, fila 0
 
-        calcRoot.add(lblNumber2, 0, 1);
-        calcRoot.add(txtNumber2, 1, 1);
+        root3.add(lblNumber2, 0, 1);
+        root3.add(txtNumber2, 1, 1);
 
-        calcRoot.add(btnAdd, 0, 2);
-        calcRoot.add(btnSubtract, 1, 2);
-        calcRoot.add(btnMultiply, 0, 3);
-        calcRoot.add(btnDivide, 1, 3);
+        root3.add(btnAdd, 0, 2);
+        root3.add(btnSubtract, 1, 2);
+        root3.add(btnMultiply, 0, 3);
+        root3.add(btnDivide, 1, 3);
 
-        calcRoot.add(lblResult, 0, 4);
-        calcRoot.add(lblTotal, 1, 4); // Va al lado de "Resultado:"
+        root3.add(lblResult, 0, 4);
+        root3.add(lblTotal, 1, 4); // Va al lado de "Resultado:"
 
-        calcRoot.add(btnBack2, 0, 5, 2, 1);
+        root3.add(btnBack2, 0, 5, 2, 1);
 
-        calcRoot.setAlignment(Pos.CENTER);
-        calcRoot.setHgap(10);
-        calcRoot.setVgap(10);
+        root3.setAlignment(Pos.CENTER);
+        root3.setHgap(10);
+        root3.setVgap(10);
 
         // Botón de sumar
         btnAdd.setOnAction(e -> {
@@ -190,11 +190,11 @@ public class MinigameApplication extends Application {
             }
         });
 
-        Scene scene3 = new Scene(calcRoot, 600, 400); // Escena de la calculadora
+        Scene scene3 = new Scene(root3, 600, 400); // Escena de la calculadora
 
 
         // PÁGINA 4 (scene4): PIEDRA, PAPEL O TIJERA
-        VBox rpsRoot = new VBox();
+        VBox root4 = new VBox();
         HBox options = new HBox();
 
         Label lblRpsTitle = new Label("Piedra, papel o tijera");
@@ -214,15 +214,15 @@ public class MinigameApplication extends Application {
         options.setAlignment(Pos.CENTER);
         options.setSpacing(10);
 
-        rpsRoot.getChildren().addAll(
+        root4.getChildren().addAll(
                 lblRpsTitle,
                 options,
                 lblRpsResult,
                 btnBack3
         );
 
-        rpsRoot.setAlignment(Pos.CENTER);
-        rpsRoot.setSpacing(10);
+        root4.setAlignment(Pos.CENTER);
+        root4.setSpacing(10);
 
         // Lo que saca Antonio: 0 = piedra, 1 = papel, 2 = tijera
         // Cuando eliges piedra
@@ -259,11 +259,11 @@ public class MinigameApplication extends Application {
             }
         });
 
-        Scene scene4 = new Scene(rpsRoot, 600, 400); // Escena de piedra, papel o tijera
+        Scene scene4 = new Scene(root4, 600, 400); // Escena de piedra, papel o tijera
 
 
         // PÁGINA 5 (scene5): QUIZ
-        VBox quizRoot = new VBox();
+        VBox root5 = new VBox();
         HBox quizButtons = new HBox();
 
         Label lblQuestion = new Label("1. ¿Qué método inicia la aplicación JavaFX?"); // Empieza con la pregunta 1
@@ -287,7 +287,7 @@ public class MinigameApplication extends Application {
         quizButtons.setAlignment(Pos.CENTER);
         quizButtons.setSpacing(10);
 
-        quizRoot.getChildren().addAll(
+        root5.getChildren().addAll(
                 lblQuestion,
                 btnA,
                 btnB,
@@ -296,9 +296,9 @@ public class MinigameApplication extends Application {
                 quizButtons
         );
 
-        quizRoot.setAlignment(Pos.CENTER);
-        quizRoot.setSpacing(10);
-        quizRoot.setPadding(new Insets(20));
+        root5.setAlignment(Pos.CENTER);
+        root5.setSpacing(10);
+        root5.setPadding(new Insets(20));
 
         // Botón A (el B y el C funcionan igual)
         btnA.setOnAction(e -> {
@@ -377,7 +377,7 @@ public class MinigameApplication extends Application {
             lblAnswer.setText(""); // Borro el mensaje
         });
 
-        Scene scene5 = new Scene(quizRoot, 600, 400); // Escena del quiz
+        Scene scene5 = new Scene(root5, 600, 400); // Escena del quiz
 
 
         // Cambiar de escena
