@@ -28,8 +28,7 @@ public class MinigameApplication extends Application {
     private int n1; // Los dos números de la calculadora
     private int n2;
 
-    private int width = 600; // Tamaño de todas las ventanas
-    private int height = 400;
+    private int pc; // Lo que saca Antonio
 
     // El stage es la ventana
     @Override
@@ -71,7 +70,7 @@ public class MinigameApplication extends Application {
         menuRoot.setAlignment(Pos.CENTER); // Todo al centro
         menuRoot.setSpacing(10);           // Espacio entre bloques
 
-        Scene scene1 = new Scene(menuRoot, width, height); // Escena del menú
+        Scene scene1 = new Scene(menuRoot, 600, 400); // Escena del menú
 
         // PÁGINA 2 (scene2): PILLA AL TOPO
         BorderPane clicksRoot = new BorderPane();
@@ -123,7 +122,7 @@ public class MinigameApplication extends Application {
             System.out.println("Nueva anchura: " + newW);
         });
 
-        Scene scene2 = new Scene(clicksRoot, width, height);
+        Scene scene2 = new Scene(clicksRoot, 600, 400);
 
         // PÁGINA 3 (scene3): CALCULADORA
         GridPane calcRoot = new GridPane();
@@ -193,7 +192,7 @@ public class MinigameApplication extends Application {
             }
         });
 
-        Scene scene3 = new Scene(calcRoot, width, height); // Escena de la calculadora
+        Scene scene3 = new Scene(calcRoot, 600, 400); // Escena de la calculadora
 
 
         // PÁGINA 4 (scene4): PIEDRA, PAPEL O TIJERA
@@ -230,7 +229,7 @@ public class MinigameApplication extends Application {
         // Lo que saca Antonio: 0 = piedra, 1 = papel, 2 = tijera
         // Cuando eliges piedra
         btnRock.setOnAction(e -> {
-            int pc = random.nextInt(3); // Antonio saca un número del 0 al 2
+            pc = random.nextInt(3); // Antonio saca un número del 0 al 2
             if (pc == 0) {
                 lblRpsResult.setText("Antonio sacó piedra. Has empatado");
             } else if (pc == 1) {
@@ -241,7 +240,7 @@ public class MinigameApplication extends Application {
         });
 
         btnPaper.setOnAction(e -> {
-            int pc = random.nextInt(3);
+            pc = random.nextInt(3);
             if (pc == 0) {
                 lblRpsResult.setText("Antonio sacó piedra. Ganaste porque hiciste trampa");
             } else if (pc == 1) {
@@ -252,7 +251,7 @@ public class MinigameApplication extends Application {
         });
 
         btnScissors.setOnAction(e -> {
-            int pc = random.nextInt(3);
+            pc = random.nextInt(3);
             if (pc == 0) {
                 lblRpsResult.setText("Antonio sacó piedra. Pierdes por tonto");
             } else if (pc == 1) {
@@ -262,7 +261,7 @@ public class MinigameApplication extends Application {
             }
         });
 
-        Scene scene4 = new Scene(rpsRoot, width, height); // Escena de piedra, papel o tijera
+        Scene scene4 = new Scene(rpsRoot, 600, 400); // Escena de piedra, papel o tijera
 
 
         // PÁGINA 5 (scene5): QUIZ
@@ -380,7 +379,7 @@ public class MinigameApplication extends Application {
             lblAnswer.setText(""); // Borro el mensaje
         });
 
-        Scene scene5 = new Scene(quizRoot, width, height); // Escena del quiz
+        Scene scene5 = new Scene(quizRoot, 600, 400); // Escena del quiz
 
 
         // Cambiar de escena
