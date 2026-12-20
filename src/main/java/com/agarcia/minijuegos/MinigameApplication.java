@@ -380,7 +380,7 @@ public class MinigameApplication extends Application {
         Scene scene5 = new Scene(root5, 600, 400);
 
 
-        // Cambiar de escena
+        // Cambiar Scene
         btnGame1.setOnAction(e -> stage.setScene(scene2));
         btnGame2.setOnAction(e -> stage.setScene(scene3));
         btnGame3.setOnAction(e -> stage.setScene(scene4));
