@@ -18,7 +18,7 @@ import javafx.stage.Stage;
 import java.util.Random;
 
 public class MinigameApplication extends Application {
-    Random random = new Random(); // Lo uso para el topo y para Antonio
+    Random random = new Random(); // Números random (topo y Antonio)
 
     int clicks = 0;
     int question = 1; // En qué pregunta va el quiz
