@@ -155,7 +155,7 @@ public class MinigameApplication extends Application {
 
         operations.setSpacing(10);
 
-        root3.add(operations, 0, 2, 2, 1); // Los 4 botones en una fila, ocupando 2 columnas
+        root3.add(operations, 0, 2, 2, 1);
 
         root3.add(lblResult, 0, 3);
         root3.add(lblTotal, 1, 3); // Va al lado del texto Resultado
