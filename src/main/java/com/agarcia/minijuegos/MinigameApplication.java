@@ -374,7 +374,7 @@ public class MinigameApplication extends Application {
             btnA.setText("A) start()"); // y sus respuestas
             btnB.setText("B) launch()");
             btnC.setText("C) init()");
-            lblAnswer.setText(""); // Borro el mensaje
+            lblAnswer.setText(""); // Borrar mensaje
         });
 
         Scene scene5 = new Scene(root5, 600, 400);
