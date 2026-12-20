@@ -9,8 +9,6 @@
   &nbsp;
   <a href="https://www.jetbrains.com/idea/"><img src="https://img.shields.io/badge/IntelliJ_IDEA_2026.3.2-000000?style=flat&logo=intellijidea&logoColor=white" alt="IntelliJ IDEA 2026.3.2"></a>
   &nbsp;
-  <a href="https://linuxmint.com/"><img src="https://img.shields.io/badge/Linux_Mint_22.3-87CF3E?style=flat&logo=linuxmint&logoColor=white" alt="Linux Mint 22.3"></a>
-  &nbsp;
   <img src="https://img.shields.io/badge/Estado-Terminado-2EA043?style=flat&labelColor=1B5E20" alt="Estado: Terminado">
 </div>
 
