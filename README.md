@@ -205,7 +205,7 @@ public class MinigameApplication extends Application {
         Label lblNumber1 = new Label("Número 1:");
         Label lblNumber2 = new Label("Número 2:");
         Label lblResult = new Label("Resultado:");
-        Label lblTotal = new Label(""); // Aquí sale el resultado, empieza vacío
+        Label lblTotal = new Label(""); // Empieza vacío
 
         TextField txtNumber1 = new TextField();
         TextField txtNumber2 = new TextField();
