@@ -446,7 +446,7 @@ public class MinigameApplication extends Application {
         btnReset4.setOnAction(e -> {
             question = 1;
             score = 0;
-            correctOption = 2; // En la 1 la buena es la B
+            correctOption = 2;
             lblQuestion.setText("1. ¿Qué método inicia la aplicación JavaFX?"); // Vuelvo a poner la pregunta 1
             btnA.setText("A) start()");
             btnB.setText("B) launch()");
