@@ -304,7 +304,7 @@ public class MinigameApplication extends Application {
         // Lo que saca Antonio: 0 = piedra, 1 = papel, 2 = tijera
         // Cuando eliges piedra
         btnRock.setOnAction(e -> {
-            pc = random.nextInt(3); // Antonio saca un número del 0 al 2
+            pc = random.nextInt(3); // Número del 0 al 2
             if (pc == 0) {
                 lblRpsResult.setText("Antonio sacó piedra. Has empatado");
             } else if (pc == 1) {
