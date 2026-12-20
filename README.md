@@ -167,7 +167,7 @@ public class MinigameApplication extends Application {
         );
 
         topBar.setAlignment(Pos.CENTER);
-        topBar.setSpacing(10); // Espacio entre bloques
+        topBar.setSpacing(10);
 
         field.getChildren().add(btnClick); // Meto el topo en el campo
 
