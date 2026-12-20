@@ -20,7 +20,7 @@ Aplicación JavaFX con un menú principal y cuatro minijuegos, cada uno en su pr
 |---|---|---|
 | `scene1` | Menú principal | `VBox` + `TilePane` |
 | `scene2` | 1. Pilla al topo | `BorderPane` + `HBox` + `AnchorPane` |
-| `scene3` | 2. Calculadora | `GridPane` |
+| `scene3` | 2. Calculadora | `GridPane` + `HBox` |
 | `scene4` | 3. Piedra, papel o tijera | `VBox` + `HBox` |
 | `scene5` | 4. Quiz | `VBox` + `HBox` |
 
@@ -41,7 +41,7 @@ Para ejecutarla hay que lanzar `Launcher.java`.
 - En el centro, un `AnchorPane` con el botón **Topo**: cada vez que lo pulsas suma uno y salta a una posición al azar con las anclas (`setLeftAnchor` / `setTopAnchor`).
 
 ### 2. Calculadora
-- `GridPane` con *Número 1* y *Número 2* (`TextField`), los botones `+ - * /` y la etiqueta **Resultado:** con el número al lado.
+- `GridPane` con *Número 1* y *Número 2* (`TextField`), los botones `+ - * /` en una fila (`HBox`) y la etiqueta **Resultado:** con el número al lado.
 - Botón **Volver**.
 
 ### 3. Piedra, papel o tijera

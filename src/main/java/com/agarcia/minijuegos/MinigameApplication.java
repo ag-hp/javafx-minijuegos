@@ -123,6 +123,7 @@ public class MinigameApplication extends Application {
 
         // SCENE 3: CALCULADORA
         GridPane root3 = new GridPane();
+        HBox operations = new HBox();
 
         Label lblNumber1 = new Label("Número 1:");
         Label lblNumber2 = new Label("Número 2:");
@@ -145,15 +146,21 @@ public class MinigameApplication extends Application {
         root3.add(lblNumber2, 0, 1);
         root3.add(txtNumber2, 1, 1);
 
-        root3.add(btnAdd, 0, 2);
-        root3.add(btnSubtract, 1, 2);
-        root3.add(btnMultiply, 0, 3);
-        root3.add(btnDivide, 1, 3);
+        operations.getChildren().addAll(
+                btnAdd,
+                btnSubtract,
+                btnMultiply,
+                btnDivide
+        );
 
-        root3.add(lblResult, 0, 4);
-        root3.add(lblTotal, 1, 4); // Va al lado del texto Resultado
+        operations.setSpacing(10);
 
-        root3.add(btnBack2, 0, 5, 2, 1);
+        root3.add(operations, 0, 2, 2, 1); // Los 4 botones en una fila, ocupando 2 columnas
+
+        root3.add(lblResult, 0, 3);
+        root3.add(lblTotal, 1, 3); // Va al lado del texto Resultado
+
+        root3.add(btnBack2, 0, 4, 2, 1);
 
         root3.setAlignment(Pos.CENTER);
         root3.setHgap(10);
