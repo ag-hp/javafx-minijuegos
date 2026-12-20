@@ -176,11 +176,11 @@ public class MinigameApplication extends Application {
             clicks++;
             lblClicks.setText("Has pillado " + clicks + " topos"); // Actualizo el marcador
 
-            // Sale por cualquier sitio de la ventana sin que se corte el topo
-            double x = random.nextInt(550); // 600 de ancho menos lo que mide el topo
-            double y = random.nextInt(328); // Lo que queda debajo de la barra menos lo que mide el topo
-            AnchorPane.setLeftAnchor(btnClick, x);
-            AnchorPane.setTopAnchor(btnClick, y);
+            // El topo salta a un sitio al azar
+            double moleX = random.nextInt(550); // Posición a lo ancho
+            double moleY = random.nextInt(328); // Posición a lo alto
+            AnchorPane.setLeftAnchor(btnClick, moleX);
+            AnchorPane.setTopAnchor(btnClick, moleY);
         });
 
         // Al reiniciar, el contador vuelve a 0
